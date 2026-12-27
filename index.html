@@ -524,7 +524,21 @@
     let selectedPkgId = '12h';
     let selectedPayment = 'QRIS';
     let voucherDiscount = 0;
+async function syncFromCloud() {
+  try {
+    const res = await fetch('/api/license?action=sync');
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data.discounts) discounts = data.discounts;
+    if (Array.isArray(data.orders)) ordersDB = data.orders;
+    renderSingleCatalog();
+  } catch (e) {
+    console.warn('Mode offline/cache lokal aktif');
+  }
+}
+syncFromCloud();
 
+    
     const formatRp = (num) => 'Rp' + Number(num).toLocaleString('id-ID');
 
     function getEffectivePrice(pkg) {
