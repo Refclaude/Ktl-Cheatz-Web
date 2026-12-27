@@ -101,10 +101,10 @@
       </div>
 
       <div class="grid grid-cols-2 gap-3">
-        <a href="https://whatsapp.com" target="_blank" class="py-2.5 px-4 rounded-xl bg-[#1b1b1f] hover:bg-zinc-800 border border-zinc-800 flex items-center justify-center gap-2 text-xs font-bold tracking-wider text-zinc-200 transition">
+        <a href="https://whatsapp.com/channel/0029Vb6n1S24tRrzz9FZ4d3n" target="_blank" class="py-2.5 px-4 rounded-xl bg-[#1b1b1f] hover:bg-zinc-800 border border-zinc-800 flex items-center justify-center gap-2 text-xs font-bold tracking-wider text-zinc-200 transition">
           <span class="w-2 h-2 rounded-full bg-rose-500"></span> WHATSAPP CHANNEL
         </a>
-        <a href="https://t.me" target="_blank" class="py-2.5 px-4 rounded-xl bg-[#1b1b1f] hover:bg-zinc-800 border border-zinc-800 flex items-center justify-center gap-2 text-xs font-bold tracking-wider text-zinc-200 transition">
+        <a href="https://t.me/kuntulxiter" target="_blank" class="py-2.5 px-4 rounded-xl bg-[#1b1b1f] hover:bg-zinc-800 border border-zinc-800 flex items-center justify-center gap-2 text-xs font-bold tracking-wider text-zinc-200 transition">
           <span class="w-2 h-2 rounded-full bg-rose-500"></span> TELEGRAM CHANNEL
         </a>
       </div>
@@ -484,13 +484,13 @@
 
   <script>
     const BASE_PACKAGES = [
-      { id: '12h', name: '12 Jam', durationCode: '12H', basePrice: 10000 },
-      { id: '1d',  name: '1 Hari', durationCode: '1D',  basePrice: 15000 },
-      { id: '3d',  name: '3 Hari', durationCode: '3D',  basePrice: 40000 },
-      { id: '7d',  name: '7 Hari', durationCode: '7D',  basePrice: 45000 },
-      { id: '10d', name: '10 Hari', durationCode: '10D', basePrice: 100000 },
-      { id: '30d', name: '30 Hari', durationCode: '30D', basePrice: 250000 }
-    ];
+  { id: '12h', name: '12 Jam', durationCode: '12H', basePrice: 10000, mayarUrl: 'https://ktl-cheatz.myr.id/pl/12-jam-18746' },
+  { id: '1d',  name: '1 Hari', durationCode: '1D',  basePrice: 15000, mayarUrl: 'https://ktl-cheatz.myr.id/pl/1-hari-61824' },
+  { id: '3d',  name: '3 Hari', durationCode: '3D',  basePrice: 40000, mayarUrl: 'https://ktl-cheatz.myr.id/pl/3-hari-98323' },
+  { id: '7d',  name: '7 Hari', durationCode: '7D',  basePrice: 45000, mayarUrl: 'https://ktl-cheatz.myr.id/pl/7-hari-44484' },
+  { id: '10d', name: '10 Hari', durationCode: '10D', basePrice: 100000, mayarUrl: 'https://ktl-cheatz.myr.id/pl/10-hari-49834' },
+  { id: '30d', name: '30 Hari', durationCode: '30D', basePrice: 250000, mayarUrl: 'https://ktl-cheatz.myr.id/pl/30-hari' }
+];
 
     let discounts = JSON.parse(localStorage.getItem('ktl_discounts')) || {
       '12h': 10, '1d': 15, '3d': 15, '7d': 20, '10d': 20, '30d': 20
@@ -764,7 +764,11 @@
       document.getElementById('modalInvoice').textContent = invoice;
       document.getElementById('modalPkg').textContent = newOrder.packageName;
       document.getElementById('modalKey').textContent = key;
-      document.getElementById('keyModal').classList.remove('hidden');
+      if (pkg.mayarUrl) {
+        window.location.href = pkg.mayarUrl;
+} else {
+  alert('Link pembayaran untuk paket ini belum diatur.');
+}
     }
 
     function copyKey() {
