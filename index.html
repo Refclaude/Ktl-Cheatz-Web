@@ -1,457 +1,280 @@
 <!DOCTYPE html>
 <html lang="id" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KTL CHEATZ — Layanan Lisensi & Langganan Instan</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    * { font-family: 'Inter', sans-serif; }
-    body { background-color: #121214; color: #f4f4f5; overflow-x: hidden; }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-up { animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
-    .card-hover { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease; }
-    .card-hover:hover { transform: translateY(-3px); border-color: #e11d48; box-shadow: 0 10px 30px -10px rgba(225, 29, 72, 0.35); }
-    .btn-shine { position: relative; overflow: hidden; }
-    .btn-shine::after {
-      content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
-      transition: left 0.55s ease;
-    }
-    .btn-shine:hover::after { left: 120%; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ktl Cheatz — Layanan Tool & Lisensi Game Premium</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#121214',
+                        darkcard: '#1b1b1f',
+                        darksurface: '#242429',
+                        darkborder: '#2e2e36',
+                        brandred: '#e11d48',
+                        brandredhover: '#be123c',
+                    },
+                    animation: {
+                        'marquee': 'marquee 24s linear infinite',
+                        'fade-up': 'fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'modal-in': 'modalIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'shimmer': 'shimmer 2.5s infinite linear',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(14px) scale(0.98)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        },
+                        modalIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.93) translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        },
+                        shimmer: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            background-color: #121214;
+            color: #f4f4f5;
+            overflow-x: hidden;
+        }
+        /* Smooth Drawer Transition */
+        #mobileDrawer {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+        }
+        #mobileDrawer.open {
+            max-height: 420px;
+            opacity: 1;
+        }
+        /* Smooth Card Hover & Shine Effect */
+        .product-card {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px -8px rgba(225, 29, 72, 0.22);
+        }
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+            transform: translateX(-150%) skewX(-20deg);
+            transition: transform 0.6s ease;
+        }
+        .btn-shine:hover::after {
+            transform: translateX(260%) skewX(-20deg);
+        }
+    </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#121214] text-zinc-100 selection:bg-rose-600 selection:text-white">
+<body class="antialiased selection:bg-rose-600 selection:text-white flex flex-col min-h-screen">
 
-  <!-- NAVBAR -->
-  <header class="sticky top-0 z-40 bg-[#18181b]/95 backdrop-blur-md border-b border-zinc-800/80">
-    <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
-      <button onclick="navigate('home')" class="flex items-center gap-3 group text-left">
-        <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-md group-hover:rotate-3 transition-transform">
-          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none">
-            <path d="M12 16H22L19 30L30 16H41L27 32L37 48H26L18 35L16 48H6L12 16Z" fill="#121214"/>
-            <path d="M58 24H46L44 40H56L54 48H35C32.5 48 31 46 31.5 43.5L34.5 20.5C35 18 37 16 39.5 16H59.5L58 24Z" fill="#e11d48"/>
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-1 font-black text-lg tracking-tight leading-none">
-            <span class="text-white">KTL</span>
-            <span class="text-rose-500">CHEATZ</span>
-          </div>
-          <p class="text-[10px] text-zinc-400 tracking-wider uppercase mt-0.5">Official License & Subscription</p>
-        </div>
-      </button>
-
-      <button onclick="toggleDrawer()" class="w-10 h-10 rounded-xl bg-[#222226] hover:bg-zinc-800 border border-zinc-700/70 flex items-center justify-center transition">
-        <svg id="menuIcon" class="w-5 h-5 text-zinc-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
-    </div>
-
-    <!-- DROPDOWN DRAWER -->
-    <div id="navDrawer" class="hidden border-t border-zinc-800 bg-[#18181b] px-4 py-4 space-y-2 shadow-2xl">
-      <div class="max-w-3xl mx-auto space-y-1.5">
-        <button onclick="navigate('home'); toggleDrawer()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-zinc-800/80 text-sm font-medium text-zinc-200 transition">
-          <span>🏠</span> Beranda Toko
-        </button>
-        <button onclick="navigate('track'); toggleDrawer()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-zinc-800/80 text-sm font-medium text-zinc-200 transition">
-          <span>🧾</span> Lacak Pesanan & Pulihkan Key
-        </button>
-        <button id="drawerMemberBtn" onclick="openMemberArea(); toggleDrawer()" class="hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-zinc-800/80 text-sm font-semibold text-rose-400 transition">
-          <span>👤</span> Area Member
-        </button>
-        <button id="drawerOwnerBtn" onclick="navigate('owner'); toggleDrawer()" class="hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 hover:bg-rose-500/20 text-sm font-bold text-rose-400 transition">
-          <span>🛡️</span> Owner Dashboard
-        </button>
-
-        <div id="drawerGuestActions" class="grid grid-cols-2 gap-2.5 pt-2">
-          <button onclick="navigate('login'); toggleDrawer()" class="py-2.5 rounded-xl bg-[#222226] hover:bg-zinc-800 border border-zinc-700 text-sm font-semibold text-white transition">Masuk</button>
-          <button onclick="navigate('register'); toggleDrawer()" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-bold text-white transition">Daftar</button>
-        </div>
-        <div id="drawerUserActions" class="hidden pt-2">
-          <button onclick="logoutUser(); toggleDrawer()" class="w-full py-2.5 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 border border-rose-500/30 text-sm font-bold text-rose-400 transition">Keluar</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- MAIN CONTAINER -->
-  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6">
-
-    <!-- ==================== VIEW: HOME / KATALOG TUNGGAL (1 PRODUK) ==================== -->
-    <section id="view-home" class="space-y-6">
-      <div id="bannerPlaceholder" class="w-full aspect-[16/6] rounded-2xl bg-[#1b1b1f] border-2 border-dashed border-zinc-700/80 flex flex-col items-center justify-center text-center p-4 relative overflow-hidden">
-        <span class="text-xs font-semibold uppercase tracking-widest text-zinc-500">Slot Banner Kosong (16:6)</span>
-        <p class="text-[11px] text-zinc-600 mt-1">Ganti elemen #bannerPlaceholder dengan tag &lt;img src="banner.jpg"&gt; Anda</p>
-      </div>
-
+    <!-- ==================== NAVBAR & MOBILE DRAWER ==================== -->
+    <header class="sticky top-0 z-40 bg-[#161619]/90 backdrop-blur-lg border-b border-[#2a2a32] transition-colors">
+        <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+            <!-- Brand Logo (Style KF -> KC) -->
+            <a href="#" onclick="switchView('home')" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-md shadow-rose-950/30 border border-zinc-300 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-2">
+                    <svg class="w-7 h-7" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <div class="bg-[#1b1b1f] border border-zinc-800 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 overflow-hidden">
         <span class="text-rose-500 text-sm">⚡</span>
         <marquee class="text-xs font-semibold text-zinc-300 tracking-wide">
-          SELAMAT DATANG DI KTL CHEATZ — PENGIRIMAN KEY OTOMATIS 24/7 VIA MAYAR (QRIS, E-WALLET, VIRTUAL ACCOUNT) • RESET HWID MANDIRI DI AREA MEMBER
+          SELAMAT DATANG DI KTL CHEATZ — PENGIRIMAN KEY OTOMATIS 24/7 VIA SAWERIA (QRIS, DANA, GOPAY, OVO, SHOPEEPAY) • RESET HWID MANDIRI DI AREA MEMBER
         </marquee>
       </div>
+                <div class="flex flex-col">
+                    <div class="flex items-center gap-1 tracking-tight text-lg font-black leading-none">
+                        <span class="text-white">KTL</span>
+                        <span class="text-rose-500">CHEATZ</span>
+                    </div>
+                    <span class="text-[9px] font-semibold tracking-wider text-zinc-400 uppercase mt-1">
+                        LAYANAN TOOL GAME & LISENSI INSTAN
+                    </span>
+                </div>
+            </a>
 
-      <div class="grid grid-cols-2 gap-3">
-        <a href="https://whatsapp.com/channel/0029Vb6n1S24tRrzz9FZ4d3n" target="_blank" class="py-2.5 px-4 rounded-xl bg-[#1b1b1f] hover:bg-zinc-800 border border-zinc-800 flex items-center justify-center gap-2 text-xs font-bold tracking-wider text-zinc-200 transition">
-          <span class="w-2 h-2 rounded-full bg-rose-500"></span> WHATSAPP CHANNEL
-        </a>
-        <a href="https://t.me/kuntulxiter" target="_blank" class="py-2.5 px-4 rounded-xl bg-[#1b1b1f] hover:bg-zinc-800 border border-zinc-800 flex items-center justify-center gap-2 text-xs font-bold tracking-wider text-zinc-200 transition">
-          <span class="w-2 h-2 rounded-full bg-rose-500"></span> TELEGRAM CHANNEL
-        </a>
-      </div>
-
-      <div class="space-y-3 pt-1">
-        <div class="flex items-center justify-between">
-          <div>
-            <h1 class="text-lg font-extrabold tracking-tight text-white uppercase">Langganan KTL Cheatz</h1>
-            <p class="text-xs text-zinc-400">Klik produk di bawah untuk memilih durasi paket langganan.</p>
-          </div>
-          <span id="roleBadgeHome" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 border border-zinc-700">Member</span>
+            <!-- Hamburger Menu Button -->
+            <button id="menuToggleBtn" onclick="toggleMobileMenu()" aria-label="Buka Menu" class="w-10 h-10 rounded-xl bg-[#222227] hover:bg-[#2c2c33] border border-[#32323b] flex items-center justify-center text-zinc-200 transition-all duration-200 active:scale-90">
+                <i id="menuIcon" class="fa-solid fa-bars text-lg transition-transform duration-300"></i>
+            </button>
         </div>
 
-        <div id="singleProductContainer"></div>
-      </div>
-    </section>
+        <!-- Dropdown Navigation Menu dengan Animasi Slide Smooth -->
+        <div id="mobileDrawer" class="bg-[#19191d] border-b border-[#2e2e36] shadow-2xl">
+            <div class="max-w-3xl mx-auto px-4 py-3 space-y-1">
+                <button onclick="switchView('home'); closeMobileMenu()" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-left text-sm font-semibold text-zinc-200 hover:bg-[#24242a] hover:text-rose-400 transition-colors">
+                    <i class="fa-solid fa-house w-5 text-center text-zinc-400"></i>
+                    <span>Beranda Toko</span>
+                </button>
+                <div class="border-t border-[#26262d]"></div>
+                <button onclick="switchView('home'); scrollToCatalog(); closeMobileMenu()" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-left text-sm font-semibold text-zinc-200 hover:bg-[#24242a] hover:text-rose-400 transition-colors">
+                    <i class="fa-solid fa-box-open w-5 text-center text-zinc-400"></i>
+                    <span>Katalog Produk</span>
+                </button>
+                <div class="border-t border-[#26262d]"></div>
+                <button onclick="switchView('track'); closeMobileMenu()" class="w-full flex items-center justify-between px-3 py-3 rounded-xl text-left text-sm font-semibold text-zinc-200 hover:bg-[#24242a] hover:text-rose-400 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-receipt w-5 text-center text-rose-500"></i>
+                        <span>Lacak Pesanan & Ambil Key</span>
+                    </div>
+                    <span id="savedOrderBadge" class="hidden bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+                </button>
+                <div class="border-t border-[#26262d]"></div>
+                <button onclick="handleAreaMemberNav(); closeMobileMenu()" class="w-full flex items-center justify-between px-3 py-3 rounded-xl text-left text-sm font-bold text-rose-400 hover:bg-[#24242a] transition-colors">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-regular fa-circle-user w-5 text-center text-rose-500"></i>
+                        <span>Area Member</span>
+                    </div>
+                    <span id="memberStatusPill" class="text-[10px] px-2 py-0.5 rounded-md bg-rose-600/20 text-rose-400 border border-rose-500/30">Login</span>
+                </button>
+                <div id="ownerMenuDivider" class="hidden border-t border-[#26262d]"></div>
+                <button id="ownerMenuBtn" onclick="switchView('owner'); closeMobileMenu()" class="hidden w-full flex items-center justify-between px-3 py-3 rounded-xl text-left text-sm font-black text-amber-400 hover:bg-[#24242a] transition-colors">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-crown w-5 text-center text-amber-400"></i>
+                        <span>Owner Dashboard</span>
+                    </div>
+                    <span class="text-[10px] px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40">OWNER</span>
+                </button>
 
-    <!-- ==================== VIEW: CHECKOUT / DETAIL ORDER ==================== -->
-    <section id="view-checkout" class="hidden space-y-5 animate-fade-up">
-      <button onclick="navigate('home')" class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-white transition">
-        ← Kembali ke Beranda
-      </button>
-
-      <div class="bg-[#1b1b1f] border border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-4">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-500 font-bold">1</div>
-          <div>
-            <p class="text-[10px] font-bold uppercase tracking-widest text-rose-400">LANGKAH 1</p>
-            <h2 class="text-base font-extrabold text-white">PILIH PAKET</h2>
-            <p class="text-xs text-zinc-400">Pilih durasi dan harga langganan KTL Cheatz</p>
-          </div>
-        </div>
-
-        <div id="checkoutPackageGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
-      </div>
-
-      <div class="bg-[#1b1b1f] border border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-4">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-500 font-bold">2</div>
-          <div>
-            <p class="text-[10px] font-bold uppercase tracking-widest text-rose-400">LANGKAH 2</p>
-            <h2 class="text-base font-extrabold text-white">DETAIL ORDER</h2>
-            <p class="text-xs text-zinc-400">Lengkapi informasi pemesanan untuk menerima key instan</p>
-          </div>
-        </div>
-
-        <div class="space-y-3.5">
-          <div>
-            <label class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">Nomor WhatsApp / HP *</label>
-            <div class="flex rounded-xl overflow-hidden border border-zinc-700 bg-[#121214] focus-within:border-rose-500">
-              <span class="px-3.5 py-3 bg-zinc-800/80 text-xs font-bold text-zinc-300 border-r border-zinc-700 flex items-center gap-1.5">🇮🇩 +62</span>
-              <input id="orderWhatsapp" type="tel" placeholder="Contoh: 81234567890" class="w-full px-3.5 py-3 bg-transparent text-sm text-white outline-none" />
+                <div id="drawerAuthGuest" class="grid grid-cols-2 gap-3 pt-3 pb-2">
+                    <button onclick="openAuthModal('login'); closeMobileMenu()" class="py-2.5 px-4 rounded-xl bg-[#24242a] hover:bg-[#2e2e36] border border-[#35353f] text-zinc-200 text-sm font-bold text-center transition active:scale-95">
+                        Masuk
+                    </button>
+                    <button onclick="openAuthModal('register'); closeMobileMenu()" class="btn-shine py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold text-center shadow-lg shadow-rose-900/40 transition active:scale-95">
+                        Daftar
+                    </button>
+                </div>
+                <div id="drawerAuthLogged" class="hidden pt-3 pb-2">
+                    <button onclick="logoutMember(); closeMobileMenu()" class="w-full py-2.5 px-4 rounded-xl bg-rose-950/40 hover:bg-rose-900/50 border border-rose-500/40 text-rose-400 text-sm font-bold text-center transition active:scale-95">
+                        Keluar
+                    </button>
+                </div>
             </div>
-          </div>
+        </div>
+    </header>
 
-          <div>
-            <label class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">Catatan <span class="text-zinc-500 font-normal">(Opsional)</span></label>
-            <input id="orderNote" type="text" placeholder="Referensi pesanan atau email Anda" class="w-full px-3.5 py-3 rounded-xl border border-zinc-700 bg-[#121214] text-sm text-white focus:border-rose-500 outline-none" />
-          </div>
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 pt-4 pb-12">
 
-          <div>
-            <label class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">Kode Voucher <span class="text-zinc-500 font-normal">(Opsional)</span></label>
-            <div class="flex gap-2">
-              <input id="orderVoucher" type="text" placeholder="Masukkan kode voucher" class="flex-1 px-3.5 py-3 rounded-xl border border-zinc-700 bg-[#121214] text-sm text-white focus:border-rose-500 outline-none uppercase" />
-              <button onclick="applyVoucher()" class="px-5 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-bold text-white transition">CEK</button>
+        <!-- VIEW 1: BERANDA & KATALOG TOKO -->
+        <div id="viewHome" class="space-y-4 transition-opacity duration-300">
+            
+            <!-- EMPTY BANNER SLOT (Dikosongkan sesuai permintaan Anda) -->
+            <section id="bannerPlaceholder" class="animate-fade-up w-full aspect-[21/9] sm:aspect-[24/9] rounded-2xl bg-[#1b1b1f] border-2 border-dashed border-[#32323c] hover:border-zinc-600 flex flex-col items-center justify-center p-4 text-center relative overflow-hidden transition-colors">
+                <div class="w-10 h-10 rounded-full bg-[#25252b] flex items-center justify-center text-zinc-500 mb-2">
+                    <i class="fa-regular fa-image text-lg"></i>
+                </div>
+                <p class="text-xs font-bold text-zinc-400 tracking-wide uppercase">Slot Banner Utama (Kosong)</p>
+                <p class="text-[11px] text-zinc-500 mt-0.5">Siap diisi gambar banner Ktl Cheatz milik Anda</p>
+            </section>
+
+            <!-- RUNNING TEXT / MARQUEE ANNOUNCEMENT -->
+            <div class="animate-fade-up bg-[#1b1b1f] border border-[#2b2b33] rounded-xl py-2.5 px-3 overflow-hidden flex items-center shadow-sm" style="animation-delay: 60ms;">
+                <div class="whitespace-nowrap animate-marquee flex items-center gap-8 text-xs font-bold tracking-wide text-zinc-300">
+                    <span>⚡ SELAMAT DATANG DI KTL CHEATZ — SISTEM AUTO-GENERATE LISENSI 24/7 NONSTOP</span>
+                    <span class="text-rose-500">🔥 KEY HILANG ATAU TAB KE-CLOSE? GUNAKAN MENU LACAK PESANAN UNTUK MELIHAT KEY ANDA KEMBALI</span>
+                    <span>⚡ PEMBAYARAN OTOMATIS VIA QRIS, DANA, GOPAY & E-WALLET</span>
+                    <span>⚡ SELAMAT DATANG DI KTL CHEATZ — SISTEM AUTO-GENERATE LISENSI 24/7 NONSTOP</span>
+                </div>
             </div>
-            <p id="voucherMsg" class="text-xs mt-1 hidden"></p>
-          </div>
 
-          <div>
-            <label class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">Metode Pembayaran (Mayar Otomatis)</label>
+            <!-- CHANNEL BUTTONS -->
+            <div class="animate-fade-up grid grid-cols-2 gap-3" style="animation-delay: 110ms;">
+                <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#222227] hover:bg-[#2a2a30] border border-rose-500/40 hover:border-rose-500 text-white font-extrabold text-xs tracking-wider uppercase shadow-sm transition-all duration-200 active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-rose-500 text-base"></i>
+                    <span>WHATSAPP CHANNEL</span>
+                </a>
+                <a href="https://telegram.org" target="_blank" rel="noopener noreferrer" class="btn-shine flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs tracking-wider uppercase shadow-md shadow-rose-950/40 transition-all duration-200 active:scale-95">
+                    <i class="fa-brands fa-telegram text-white text-base"></i>
+                    <span>TELEGRAM CHANNEL</span>
+                </a>
+            </div>
+
+            <!-- QUICK TRACK BANNER SHORTCUT -->
+            <div onclick="switchView('track')" class="animate-fade-up cursor-pointer bg-gradient-to-r from-[#1f1b1d] via-[#261a1e] to-[#1b1b1f] border border-rose-500/30 hover:border-rose-500 rounded-xl p-3 flex items-center justify-between transition-all duration-300 hover:shadow-lg hover:shadow-rose-950/30 group" style="animation-delay: 150ms;">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-rose-600/20 border border-rose-500/40 flex items-center justify-center text-rose-500 shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-key text-sm"></i>
+                    </div>
+                    <div>
+            <label class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">Metode Pembayaran (Saweria Otomatis)</label>
             <div class="grid grid-cols-2 gap-2.5">
               <button type="button" onclick="selectPayment('QRIS')" id="pay-QRIS" class="p-3 rounded-xl border-2 border-rose-500 bg-rose-500/10 text-left transition">
                 <div class="text-xs font-extrabold text-white">QRIS All Payment</div>
                 <div class="text-[11px] text-zinc-400">Dana, GoPay, OVO, ShopeePay</div>
               </button>
-              <button type="button" onclick="selectPayment('VA_BANK')" id="pay-VA_BANK" class="p-3 rounded-xl border border-zinc-700 bg-[#121214] text-left transition">
-                <div class="text-xs font-extrabold text-white">Virtual Account / Retail</div>
-                <div class="text-[11px] text-zinc-400">BCA, BRI, BNI, Mandiri, Alfamart</div>
+              <button type="button" onclick="selectPayment('EWALLET')" id="pay-EWALLET" class="p-3 rounded-xl border border-zinc-700 bg-[#121214] text-left transition">
+                <div class="text-xs font-extrabold text-white">E-Wallet Langsung</div>
+                <div class="text-[11px] text-zinc-400">DANA / OVO / GoPay Instan</div>
               </button>
             </div>
           </div>
-
-          <div class="p-3.5 rounded-xl bg-[#121214] border border-zinc-800 space-y-1.5 text-xs">
-            <div class="flex justify-between text-zinc-400">
-              <span>Paket Dipilih:</span>
-              <span id="summaryPkgName" class="font-bold text-white">-</span>
-            </div>
-            <div class="flex justify-between text-zinc-400">
-              <span>Harga Dasar:</span>
-              <span id="summaryBasePrice">Rp0</span>
-            </div>
-            <div id="summaryDiscountRow" class="hidden flex justify-between text-emerald-400">
-              <span>Potongan Diskon:</span>
-              <span id="summaryDiscountVal">-Rp0</span>
-            </div>
-            <div class="border-t border-zinc-800 pt-2 flex justify-between text-sm font-extrabold text-white">
-              <span>Total Bayar:</span>
-              <span id="summaryTotalPrice" class="text-rose-500">Rp0</span>
-            </div>
-          </div>
-
-          <button onclick="processOrder()" class="w-full py-3.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-extrabold text-white shadow-lg shadow-rose-600/25 btn-shine transition">
-            Cek &amp; Konfirmasi Pesanan →
-          </button>
-          <p class="text-[11px] text-center text-zinc-500">Tanpa login tetap bisa beli — lacak key kapan saja lewat menu Lacak Pesanan.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW: LACAK PESANAN ==================== -->
-    <section id="view-track" class="hidden space-y-5 animate-fade-up">
-      <div class="bg-[#1b1b1f] border border-zinc-800 rounded-2xl p-5 space-y-4">
-        <div>
-          <h2 class="text-lg font-extrabold text-white">Lacak Pesanan &amp; Pulihkan Key</h2>
-          <p class="text-xs text-zinc-400 mt-0.5">Halaman tertutup tidak sengaja? Masukkan Nomor Invoice atau Nomor WhatsApp Anda untuk melihat kembali key.</p>
-        </div>
-
-        <div class="flex gap-2">
-          <input id="trackInput" type="text" placeholder="Contoh: INV-KTL... atau 8123456789" class="flex-1 px-3.5 py-3 rounded-xl bg-[#121214] border border-zinc-700 text-sm text-white focus:border-rose-500 outline-none" />
-          <button onclick="searchOrders()" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-extrabold text-white transition">Cari</button>
-        </div>
-
-        <div id="trackResults" class="space-y-3 pt-2"></div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW: LOGIN ==================== -->
-    <section id="view-login" class="hidden py-4 animate-fade-up">
-      <div class="max-w-md mx-auto bg-[#1b1b1f] border border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
-        <div class="text-center space-y-2">
-          <div class="w-12 h-12 rounded-2xl bg-white mx-auto flex items-center justify-center shadow">
-            <span class="font-black text-xl text-[#121214]">K<span class="text-rose-600">C</span></span>
-          </div>
-          <h2 class="text-xl font-extrabold text-white">Selamat datang kembali</h2>
-          <p class="text-xs text-zinc-400">Masuk dengan email dan kata sandi Anda (Member / Reseller / Owner).</p>
-        </div>
-
-        <form onsubmit="handleLogin(event)" class="space-y-3.5">
-          <input id="loginEmail" type="email" required placeholder="Email (contoh: owner@ktlcheatz.id)" class="w-full px-4 py-3.5 rounded-xl bg-[#121214] border border-zinc-700 text-sm text-white focus:border-rose-500 outline-none" />
-          <input id="loginPassword" type="password" required placeholder="Kata sandi" class="w-full px-4 py-3.5 rounded-xl bg-[#121214] border border-zinc-700 text-sm text-white focus:border-rose-500 outline-none" />
-
-          <div class="p-3 rounded-xl bg-[#121214] border border-zinc-700/80 flex items-center justify-between">
-            <label class="flex items-center gap-2.5 cursor-pointer select-none">
-              <input id="cfLoginCheck" type="checkbox" class="w-5 h-5 accent-rose-600 rounded cursor-pointer" />
-              <span class="text-xs font-medium text-zinc-300">Verifikasi keamanan manusia</span>
-            </label>
-            <div class="text-right">
-              <div class="text-[10px] font-extrabold text-orange-400 tracking-wider">CLOUDFLARE</div>
-              <div class="text-[9px] text-zinc-500">Turnstile Protected</div>
-            </div>
-          </div>
-
-          <button type="submit" class="w-full py-3.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-extrabold text-white btn-shine transition">
-            Masuk →
-          </button>
-        </form>
-
-        <button onclick="loginWithGoogle()" class="w-full py-3 rounded-xl bg-[#222226] hover:bg-zinc-800 border border-zinc-700 flex items-center justify-center gap-2.5 text-xs font-bold text-white transition">
-          <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.9 7.4 24 12 24z"/></svg>
-          Masuk dengan Google
-        </button>
-
-        <p class="text-center text-xs text-zinc-400">
-          Belum punya akun? <button onclick="navigate('register')" class="text-rose-400 font-bold hover:underline">Daftar gratis!</button>
-        </p>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW: REGISTER ==================== -->
-    <section id="view-register" class="hidden py-4 animate-fade-up">
-      <div class="max-w-md mx-auto bg-[#1b1b1f] border border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
-        <div class="text-center space-y-2">
-          <div class="w-12 h-12 rounded-2xl bg-white mx-auto flex items-center justify-center shadow">
-            <span class="font-black text-xl text-[#121214]">K<span class="text-rose-600">C</span></span>
-          </div>
-          <h2 class="text-xl font-extrabold text-white">Buat akun baru</h2>
-          <p class="text-xs text-zinc-400">Daftar gratis — gunakan nomor WhatsApp aktif.</p>
-        </div>
-
-        <form onsubmit="handleRegister(event)" class="space-y-3">
-          <input id="regName" type="text" required placeholder="Nama lengkap" class="w-full px-4 py-3 rounded-xl bg-[#121214] border border-zinc-700 text-sm text-white focus:border-rose-500 outline-none" />
-          <input id="regWa" type="tel" required placeholder="Nomor WhatsApp (628...)" class="w-full px-4 py-3 rounded-xl bg-[#121214] border border-zinc-700 text-sm text-white focus:border-rose-500 outline-none" />
-          <input id="regEmail" type="email" required placeholder="Email" class="w-full px-4 py-3 rounded-xl bg-[#121214] border border-zinc-700 text-sm text-white focus:border-rose-500 outline-none" />
-          <input id="regPass" type="password" minlength="8" required placeholder="Kata sandi (min. 8 karakter)" class="w-full px-4 py-3 rounded-xl bg-[#121214] border border-zinc-700 text-sm text-white focus:border-rose-500 outline-none" />
-          <input id="regPassConfirm" type="password" minlength="8" required placeholder="Ulangi kata sandi" class="w-full px-4 py-3 rounded-xl bg-[#121214] border border-zinc-700 text-sm text-white focus:border-rose-500 outline-none" />
-
-          <div class="p-3 rounded-xl bg-[#121214] border border-zinc-700/80 flex items-center justify-between">
-            <label class="flex items-center gap-2.5 cursor-pointer select-none">
-              <input id="cfRegCheck" type="checkbox" class="w-5 h-5 accent-rose-600 rounded cursor-pointer" />
-              <span class="text-xs font-medium text-zinc-300">Verifikasi Cloudflare</span>
-            </label>
-            <span class="text-[10px] font-extrabold text-orange-400">CLOUDFLARE</span>
-          </div>
-
-          <button type="submit" class="w-full py-3.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-extrabold text-white btn-shine transition">
-            Daftar →
-          </button>
-        </form>
-
-        <button onclick="loginWithGoogle()" class="w-full py-3 rounded-xl bg-[#222226] hover:bg-zinc-800 border border-zinc-700 flex items-center justify-center gap-2.5 text-xs font-bold text-white transition">
-          Daftar dengan Google
-        </button>
-
-        <p class="text-center text-xs text-zinc-400">
-          Sudah punya akun? <button onclick="navigate('login')" class="text-rose-400 font-bold hover:underline">Masuk</button>
-        </p>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW: AREA MEMBER ==================== -->
-    <section id="view-member" class="hidden space-y-5 animate-fade-up">
-      <div class="flex gap-4 border-b border-zinc-800 overflow-x-auto no-scrollbar text-xs font-bold">
-        <button onclick="switchMemberTab('beranda')" id="mtab-beranda" class="pb-3 border-b-2 border-rose-500 text-rose-500 whitespace-nowrap">Beranda</button>
-        <button onclick="switchMemberTab('paket')" id="mtab-paket" class="pb-3 border-b-2 border-transparent text-zinc-400 hover:text-white whitespace-nowrap">Paket Reseller</button>
-        <button onclick="switchMemberTab('pengaturan')" id="mtab-pengaturan" class="pb-3 border-b-2 border-transparent text-zinc-400 hover:text-white whitespace-nowrap">Pengaturan</button>
-        <button onclick="switchMemberTab('pesanan')" id="mtab-pesanan" class="pb-3 border-b-2 border-transparent text-zinc-400 hover:text-white whitespace-nowrap">Pesanan</button>
-        <button onclick="switchMemberTab('reset')" id="mtab-reset" class="pb-3 border-b-2 border-transparent text-zinc-400 hover:text-white whitespace-nowrap">Reset Key</button>
-      </div>
-
-      <div id="member-beranda" class="space-y-4">
-        <div>
-          <h2 class="text-xl font-extrabold text-white">AKUN MEMBER</h2>
-          <p class="text-xs text-zinc-400">Ringkasan aktivitas, kuota pembelian, dan informasi akun Anda.</p>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div class="bg-[#1b1b1f] border border-zinc-800 rounded-2xl p-4">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">TOTAL PESANAN</p>
-            <p id="memberTotalOrders" class="text-2xl font-black text-white mt-1">0</p>
-          </div>
-          <div class="bg-[#1b1b1f] border border-zinc-800 rounded-2xl p-4">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">KUOTA BELI KEY</p>
-            <p id="memberQuotaInfo" class="text-lg font-black text-rose-500 mt-1">Unlimited</p>
-          </div>
-        </div>
-
-        <div class="bg-[#1b1b1f] border border-zinc-800 rounded-2xl p-4 space-y-3 text-xs">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">INFORMASI AKUN</p>
-          <div class="grid grid-cols-2 gap-3">
-            <div><span class="text-zinc-500 block">Nama Lengkap</span><strong id="mInfoName" class="text-white">-</strong></div>
-            <div><span class="text-zinc-500 block">Role / Level</span><strong id="mInfoRole" class="text-rose-400 uppercase">-</strong></div>
-            <div><span class="text-zinc-500 block">Status Akun</span><strong id="mInfoStatus" class="text-emerald-400 uppercase">AKTIF</strong></div>
-            <div><span class="text-zinc-500 block">No. WhatsApp</span><strong id="mInfoWa" class="text-white">-</strong></div>
-          </div>
-        </div>
-      </div>
-
-      <div id="member-paket" class="hidden space-y-4">
-        <div>
-          <h2 class="text-xl font-extrabold text-white">UPGRADE RESELLER</h2>
-          <p class="text-xs text-zinc-400">Dapatkan harga diskon khusus owner untuk seluruh paket Langganan KTL Cheatz.</p>
-        </div>
-        <div class="grid gap-3">
-          <div class="bg-[#1b1b1f] border border-zinc-800 rounded-2xl p-4 flex items-center justify-between">
-            <div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-400">RESELLER AKTIF</span>
-              <h3 class="text-base font-extrabold text-white mt-1">Akses Reseller KTL Cheatz</h3>
-              <p class="text-xs text-zinc-400">Otomatis mendapatkan potongan diskon sesuai pengaturan Owner.</p>
-            </div>
-            <button onclick="activateResellerDemo()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-extrabold text-white">Aktifkan</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="member-pengaturan" class="hidden space-y-4">
-        <h2 class="text-xl font-extrabold text-white">PENGATURAN AKUN</h2>
-        <div class="bg-[#1b1b1f] border border-zinc-800 rounded-2xl p-4 space-y-3">
-          <div>
-            <label class="text-xs text-zinc-400 block mb-1">Nama Lengkap</label>
-            <input id="setName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[#121214] border border-zinc-700 text-sm text-white" />
-          </div>
-          <div>
-            <label class="text-xs text-zinc-400 block mb-1">Nomor WhatsApp</label>
-            <input id="setWa" type="tel" class="w-full px-3.5 py-2.5 rounded-xl bg-[#121214] border border-zinc-700 text-sm text-white" />
-          </div>
-          <button onclick="saveMemberSettings()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-extrabold text-white">Simpan Perubahan</button>
-        </div>
-      </div>
-
-      <div id="member-pesanan" class="hidden space-y-4">
-        <h2 class="text-xl font-extrabold text-white">PESANAN SAYA</h2>
-        <div id="memberOrderList" class="space-y-3"></div>
-      </div>
-
-      <div id="member-reset" class="hidden space-y-4">
-        <div>
-          <h2 class="text-xl font-extrabold text-white">RESET KEY (HWID)</h2>
-          <p class="text-xs text-zinc-400">Masukkan key Anda untuk menghapus ikatan perangkat lama. Batas 1x per hari.</p>
-        </div>
-        <div class="bg-[#1b1b1f] border border-zinc-800 rounded-2xl p-4 space-y-3">
-          <label class="text-xs font-bold text-zinc-300 uppercase">Masukkan License Key</label>
-          <input id="resetKeyInput" type="text" placeholder="Contoh: KTL-30D-XXXX-XXXX" class="w-full px-3.5 py-3 rounded-xl bg-[#121214] border border-zinc-700 text-sm font-mono text-white uppercase" />
-          <button onclick="handleResetKey()" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-extrabold text-white">Reset HWID Sekarang</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW: OWNER DASHBOARD ==================== -->
-    <section id="view-owner" class="hidden space-y-6 animate-fade-up">
-      <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
-        <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-rose-500">ADMIN &amp; OWNER CONTROL</span>
-          <h1 class="text-xl font-extrabold text-white">OWNER DASHBOARD</h1>
-          <p class="text-xs text-zinc-400">Atur diskon paket reseller secara dinamis serta kontrol status &amp; batas pembelian reseller.</p>
-        </div>
-      </div>
-
-      <div class="bg-[#1b1b1f] border border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-4">
-        <div>
-          <h2 class="text-base font-extrabold text-white">1. Pengaturan Diskon Paket Reseller (%)</h2>
-          <p class="text-xs text-zinc-400">Ubah persentase diskon per paket kapan saja. Harga reseller dihitung otomatis dari harga dasar.</p>
-        </div>
-
-        <div id="ownerDiscountList" class="space-y-2.5"></div>
-
-        <button onclick="saveOwnerDiscounts()" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-extrabold text-white transition">
-          Simpan Semua Diskon Paket
-        </button>
-      </div>
-
-      <div class="bg-[#1b1b1f] border border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-4">
-        <div>
-          <h2 class="text-base font-extrabold text-white">2. Manajemen Reseller (Ban, Freeze &amp; Limit Beli)</h2>
-          <p class="text-xs text-zinc-400">Batas pembelian berlaku saat reseller membeli key dari sistem utama.</p>
-        </div>
-
-        <div id="ownerResellerList" class="space-y-3"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- MODAL INVOICE & KEY OTOMATIS -->
+  <!-- MODAL INVOICE & KEY OTOMATIS (SAWERIA LIVE POLLING) -->
   <div id="keyModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-[#1b1b1f] border border-zinc-700 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl animate-fade-up">
       <div class="text-center space-y-1">
-        <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto text-xl font-bold">✓</div>
-        <h3 class="text-lg font-extrabold text-white">Pembayaran Berhasil!</h3>
-        <p class="text-xs text-zinc-400">License Key Anda otomatis aktif dan tersimpan di riwayat pesanan.</p>
+        <div id="modalStatusBadge" class="w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto text-xl font-bold animate-pulse">⏳</div>
+        <h3 id="modalHeading" class="text-lg font-extrabold text-white">Selesaikan Pembayaran Saweria</h3>
+        <p id="modalSubheading" class="text-xs text-zinc-400">Klik tombol di bawah untuk membayar. <b>Jangan ubah kolom Pesan</b> di Saweria agar key otomatis muncul di sini.</p>
       </div>
 
       <div class="p-4 rounded-2xl bg-[#121214] border border-zinc-800 space-y-2 text-xs">
-        <div class="flex justify-between"><span class="text-zinc-500">Invoice:</span><strong id="modalInvoice" class="text-white font-mono">-</strong></div>
+        <div class="flex justify-between"><span class="text-zinc-500">Invoice / Pesan Saweria:</span><strong id="modalInvoice" class="text-amber-400 font-mono">-</strong></div>
         <div class="flex justify-between"><span class="text-zinc-500">Paket:</span><strong id="modalPkg" class="text-white">-</strong></div>
-        <div class="pt-2 border-t border-zinc-800">
-          <span class="text-zinc-500 block mb-1">LICENSE KEY ANDA:</span>
+        <div class="flex justify-between"><span class="text-zinc-500">Total Bayar:</span><strong id="modalPriceText" class="text-rose-400">-</strong></div>
+
+        <div id="modalPayActionBox" class="pt-3 border-t border-zinc-800 space-y-2">
+          <a id="saweriaPayBtn" href="#" target="_blank" rel="noopener noreferrer"
+             class="block w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-center text-xs font-extrabold text-white btn-shine transition">
+            Buka Halaman Bayar Saweria →
+          </a>
+          <p class="text-[11px] text-center text-amber-400 font-medium">Menunggu konfirmasi otomatis dari webhook Saweria...</p>
+        </div>
+
+        <div id="modalKeyBox" class="hidden pt-2 border-t border-zinc-800">
+          <span class="text-zinc-500 block mb-1">LICENSE KEY ANDA (AKTIF):</span>
           <div class="flex items-center gap-2">
             <code id="modalKey" class="flex-1 p-2.5 rounded-xl bg-zinc-900 border border-rose-500/40 text-rose-400 font-mono font-bold text-sm select-all">-</code>
             <button onclick="copyKey()" class="px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold">Salin</button>
@@ -462,221 +285,882 @@
       <button onclick="closeKeyModal()" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white">Tutup</button>
     </div>
   </div>
-
-  <!-- FOOTER -->
-  <footer class="bg-[#18181b] border-t border-zinc-800/80 mt-12 py-8 px-4">
-    <div class="max-w-3xl mx-auto space-y-4">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center font-black text-[#121214]">K<span class="text-rose-600">C</span></div>
-        <div>
-          <div class="font-black text-white">KTL <span class="text-rose-500">CHEATZ</span></div>
-          <p class="text-[11px] text-zinc-400">Penyedia lisensi &amp; langganan tool gaming instan #1 Indonesia.</p>
-        </div>
-      </div>
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-zinc-800 text-[11px] text-zinc-500">
-        <span>© 2026 KTL CHEATZ. ALL RIGHTS RESERVED.</span>
-        <span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> SISTEM OPERASIONAL NORMAL
-        </span>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const BASE_PACKAGES = [
-  { id: '12h', name: '12 Jam', durationCode: '12H', basePrice: 10000, mayarUrl: 'https://ktl-cheatz.myr.id/pl/12-jam-18746' },
-  { id: '1d',  name: '1 Hari', durationCode: '1D',  basePrice: 15000, mayarUrl: 'https://ktl-cheatz.myr.id/pl/1-hari-61824' },
-  { id: '3d',  name: '3 Hari', durationCode: '3D',  basePrice: 40000, mayarUrl: 'https://ktl-cheatz.myr.id/pl/3-hari-98323' },
-  { id: '7d',  name: '7 Hari', durationCode: '7D',  basePrice: 45000, mayarUrl: 'https://ktl-cheatz.myr.id/pl/7-hari-44484' },
-  { id: '10d', name: '10 Hari', durationCode: '10D', basePrice: 100000, mayarUrl: 'https://ktl-cheatz.myr.id/pl/10-hari-49834' },
-  { id: '30d', name: '30 Hari', durationCode: '30D', basePrice: 250000, mayarUrl: 'https://ktl-cheatz.myr.id/pl/30-hari' }
-];
-
-    let discounts = JSON.parse(localStorage.getItem('ktl_discounts')) || {
-      '12h': 10, '1d': 15, '3d': 15, '7d': 20, '10d': 20, '30d': 20
-    };
-
-    let usersDB = JSON.parse(localStorage.getItem('ktl_users')) || [
-      {
-        email: 'owner@ktlcheatz.id',
-        password: 'owner123',
-        name: 'Owner KTL',
-        wa: '6281234567890',
-        role: 'owner',
-        status: 'active',
-        purchaseLimit: 999999,
-        purchasedCount: 0
-      },
-      {
-        email: 'reseller@ktlcheatz.id',
-        password: 'reseller123',
-        name: 'Reseller Demo',
-        wa: '6289876543210',
-        role: 'reseller',
-        status: 'active',
-        purchaseLimit: 10,
-        purchasedCount: 2
-      }
-    ];
-
-    let ordersDB = JSON.parse(localStorage.getItem('ktl_orders')) || [];
-    let currentUser = JSON.parse(localStorage.getItem('ktl_session')) || null;
-    let selectedPkgId = '12h';
-    let selectedPayment = 'QRIS';
-    let voucherDiscount = 0;
-async function syncFromCloud() {
-  try {
-    const res = await fetch('/api/license?action=sync');
-    if (!res.ok) return;
-    const data = await res.json();
-    if (data.discounts) discounts = data.discounts;
-    if (Array.isArray(data.orders)) ordersDB = data.orders;
-    renderSingleCatalog();
-  } catch (e) {
-    console.warn('Mode offline/cache lokal aktif');
-  }
-}
-syncFromCloud();
-
-    
-    const formatRp = (num) => 'Rp' + Number(num).toLocaleString('id-ID');
-
-    function getEffectivePrice(pkg) {
-      const isResellerOrOwner = currentUser && (currentUser.role === 'reseller' || currentUser.role === 'owner');
-      const discPercent = isResellerOrOwner ? (Number(discounts[pkg.id]) || 0) : 0;
-      const finalPrice = Math.round(pkg.basePrice * (1 - discPercent / 100));
-      return { basePrice: pkg.basePrice, discPercent, finalPrice };
-    }
-
-    function navigate(view) {
-      if (view === 'owner' && (!currentUser || currentUser.role !== 'owner')) {
-        alert('Akses ditolak: Halaman ini khusus akun Owner.');
-        return navigate('home');
-      }
-      if (view === 'member' && !currentUser) {
-        return navigate('login');
-      }
-
-      ['home', 'checkout', 'track', 'login', 'register', 'member', 'owner'].forEach(v => {
-        document.getElementById('view-' + v).classList.add('hidden');
-      });
-      document.getElementById('view-' + view).classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      if (view === 'home') renderSingleCatalog();
-      if (view === 'checkout') renderCheckout();
-      if (view === 'track') renderTrackHistory();
-      if (view === 'member') renderMemberArea();
-      if (view === 'owner') renderOwnerDashboard();
-    }
-
-    function toggleDrawer() {
-      document.getElementById('navDrawer').classList.toggle('hidden');
-    }
-
-    function syncAuthUI() {
-      const guestBox = document.getElementById('drawerGuestActions');
-      const userBox = document.getElementById('drawerUserActions');
-      const memberBtn = document.getElementById('drawerMemberBtn');
-      const ownerBtn = document.getElementById('drawerOwnerBtn');
-      const roleBadge = document.getElementById('roleBadgeHome');
-
-      if (currentUser) {
-        guestBox.classList.add('hidden');
-        userBox.classList.remove('hidden');
-        memberBtn.classList.remove('hidden');
-        roleBadge.textContent = currentUser.role.toUpperCase();
-        if (currentUser.role === 'owner') {
-          ownerBtn.classList.remove('hidden');
-        } else {
-          ownerBtn.classList.add('hidden');
-        }
-      } else {
-        guestBox.classList.remove('hidden');
-        userBox.classList.add('hidden');
-        memberBtn.classList.add('hidden');
-        ownerBtn.classList.add('hidden');
-        roleBadge.textContent = 'TAMU / MEMBER';
-      }
-    }
-
-    function renderSingleCatalog() {
-      const container = document.getElementById('singleProductContainer');
-      const startingPkg = BASE_PACKAGES[0];
-      const { basePrice, discPercent, finalPrice } = getEffectivePrice(startingPkg);
-
-      container.innerHTML = `
-        <div onclick="openCheckout('12h')" class="animate-fade-up card-hover cursor-pointer bg-[#1b1b1f] border border-zinc-800 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shrink-0 shadow-lg">
-              <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
-                <path d="M12 16H22L19 30L30 16H41L27 32L37 48H26L18 35L16 48H6L12 16Z" fill="#121214"/>
-                <path d="M58 24H46L44 40H56L54 48H35C32.5 48 31 46 31.5 43.5L34.5 20.5C35 18 37 16 39.5 16H59.5L58 24Z" fill="#e11d48"/>
-              </svg>
+                <i class="fa-solid fa-chevron-right text-zinc-400 text-xs pr-1 group-hover:translate-x-1 transition-transform"></i>
             </div>
-            <div>
-              <div class="flex items-center gap-1.5 mb-1">
-                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-rose-500/15 text-rose-400 border border-rose-500/30">ANDROID &amp; PC</span>
-                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">OTOMATIS</span>
-              </div>
-              <h3 class="text-base sm:text-lg font-black text-white">Langganan KTL Cheatz</h3>
-              <p class="text-xs text-zinc-400 mt-0.5">Tersedia paket 12 Jam, 1 Hari, 3 Hari, 7 Hari, 10 Hari &amp; 30 Hari</p>
-              <div class="mt-2 flex items-baseline gap-2">
-                <span class="text-[11px] text-zinc-400">Mulai dari</span>
-                ${discPercent > 0 ? `<span class="text-xs text-zinc-500 line-through">${formatRp(basePrice)}</span>` : ''}
-                <span class="text-base font-black text-rose-500">${formatRp(finalPrice)}</span>
-              </div>
-            </div>
-          </div>
-          <div class="shrink-0">
-            <span class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 text-xs font-extrabold text-white btn-shine">
-              Pilih Paket →
-            </span>
-          </div>
+
+            <!-- KATALOG LANGGANAN KTL CHEATZ (MINIMALIS & SATU KATEGORI) -->
+            <section id="catalogSection" class="pt-2 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-base font-black tracking-tight text-white uppercase">LANGGANAN KTL CHEATZ</h2>
+                        <p class="text-[11px] text-zinc-400">Pilih paket durasi lisensi resmi — instan & otomatis aktif.</p>
+                    </div>
+                    <span id="productCountText" class="text-xs font-bold text-rose-400 bg-rose-600/15 border border-rose-500/30 px-2.5 py-1 rounded-lg">6 Paket</span>
+                </div>
+
+                <!-- Banner Status Diskon / Batas Pembelian Reseller -->
+                <div id="resellerStatusNotice" class="hidden rounded-xl p-3 border text-xs"></div>
+
+                <!-- Single Unified Subscription Grid -->
+                <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
+                    <!-- Subscription packages rendered via JavaScript -->
+                </div>
+            </section>
         </div>
-      `;
-    }
 
-    function openCheckout(pkgId) {
-      selectedPkgId = pkgId || '12h';
-      voucherDiscount = 0;
-      document.getElementById('voucherMsg').classList.add('hidden');
-      if (currentUser && currentUser.wa) {
-        document.getElementById('orderWhatsapp').value = currentUser.wa.replace(/^62/, '');
-      }
-      navigate('checkout');
-    }
+        <!-- ==================== VIEW 1B: DETAIL PRODUK & CHECKOUT LENGKAP ==================== -->
+        <div id="viewProductDetail" class="hidden space-y-4 animate-fade-up">
+            <button onclick="switchView('home')" class="inline-flex items-center gap-2 text-xs font-bold text-zinc-400 hover:text-white transition group">
+                <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i> Kembali ke Katalog
+            </button>
 
-    function renderCheckout() {
-      const grid = document.getElementById('checkoutPackageGrid');
-      grid.innerHTML = BASE_PACKAGES.map(pkg => {
-        const { basePrice, discPercent, finalPrice } = getEffectivePrice(pkg);
-        const active = pkg.id === selectedPkgId;
-        return `
-          <button type="button" onclick="selectCheckoutPkg('${pkg.id}')"
-            class="p-3 rounded-xl border text-left transition ${active ? 'border-2 border-rose-500 bg-rose-500/10' : 'border-zinc-700 bg-[#121214] hover:border-zinc-500'}">
+            <!-- Hero Card Produk -->
+            <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl overflow-hidden shadow-xl">
+                <div class="relative h-48 sm:h-56 bg-gradient-to-br from-[#26262d] via-[#17171b] to-[#2e141c] flex flex-col items-center justify-center p-6">
+                    <span id="detailBadgeTop" class="absolute top-3 right-3 bg-rose-600 text-white text-[10px] font-black px-2.5 py-1 rounded-lg uppercase tracking-wider shadow">ROOT</span>
+                    <div class="w-20 h-20 rounded-2xl bg-white flex items-center justify-center shadow-2xl border border-zinc-300">
+                        <svg class="w-12 h-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 22H33L28 45L47 22H63L41 48L56 78H40L29 54L24 78H10L18 22Z" fill="#09090b"/>
+                            <path d="M62 22H92L89 35H71L66 65H84L81 78H52C49 78 48 75 49 71L57 29C58 24 60 22 62 22Z" fill="#e11d48"/>
+                            <path d="M12 52L94 42L92 47L10 57L12 52Z" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="p-5 text-center space-y-3">
+                    <h1 id="detailProductName" class="text-xl font-black text-white tracking-tight">KTL VIP ROOT V2</h1>
+                    <div class="inline-block px-4 py-1.5 rounded-xl bg-[#131316] border border-[#2a2a32] text-xs font-bold text-zinc-400 uppercase tracking-wider" id="detailProductCategory">
+                        FF ROOT ONLY
+                    </div>
+
+                    <!-- Info Grid 2 Kolom sesuai Referensi -->
+                    <div class="grid grid-cols-2 border border-[#2a2a32] rounded-2xl overflow-hidden text-left bg-[#151518] mt-3">
+                        <div class="p-3 border-b border-r border-[#2a2a32] flex items-center gap-2.5">
+                            <i class="fa-solid fa-cubes text-zinc-500 text-sm"></i>
+                            <div>
+                                <div class="text-[9px] font-bold uppercase text-zinc-500">STOK</div>
+                                <div class="text-xs font-extrabold text-rose-500">Unlimited</div>
+                            </div>
+                        </div>
+                        <div class="p-3 border-b border-[#2a2a32] flex items-center gap-2.5">
+                            <i class="fa-solid fa-mobile-screen text-zinc-500 text-sm"></i>
+                            <div>
+                                <div class="text-[9px] font-bold uppercase text-zinc-500">PLATFORM</div>
+                                <div class="text-xs font-extrabold text-white" id="detailPlatform">Android</div>
+                            </div>
+                        </div>
+                        <div class="p-3 border-b border-r border-[#2a2a32] flex items-center gap-2.5">
+                            <i class="fa-solid fa-bolt text-zinc-500 text-sm"></i>
+                            <div>
+                                <div class="text-[9px] font-bold uppercase text-zinc-500">PENGIRIMAN</div>
+                                <div class="text-xs font-extrabold text-white">Instan</div>
+                            </div>
+                        </div>
+                        <div class="p-3 border-b border-[#2a2a32] flex items-center gap-2.5">
+                            <i class="fa-solid fa-bell text-zinc-500 text-sm"></i>
+                            <div>
+                                <div class="text-[9px] font-bold uppercase text-zinc-500">NOTIFIKASI</div>
+                                <div class="text-xs font-extrabold text-white">Web & Lacak</div>
+                            </div>
+                        </div>
+                        <div class="p-3 border-r border-[#2a2a32] flex items-center gap-2.5">
+                            <i class="fa-solid fa-shield-halved text-zinc-500 text-sm"></i>
+                            <div>
+                                <div class="text-[9px] font-bold uppercase text-zinc-500">KEAMANAN</div>
+                                <div class="text-xs font-extrabold text-rose-500">• Terjamin</div>
+                            </div>
+                        </div>
+                        <div class="p-3 flex items-center gap-2.5">
+                            <i class="fa-solid fa-cart-check text-zinc-500 text-sm"></i>
+                            <div>
+                                <div class="text-[9px] font-bold uppercase text-zinc-500">TERJUAL</div>
+                                <div class="text-xs font-extrabold text-white" id="detailSold">4.820 unit selesai</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LANGKAH 1: PILIH PAKET DURASI -->
+            <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl p-5 space-y-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-rose-600/15 border border-rose-500/30 flex items-center justify-center text-rose-500">
+                        <i class="fa-solid fa-layer-group text-sm"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-500">LANGKAH 1</span>
+                        <h3 class="text-sm font-black text-white uppercase">PILIH PAKET</h3>
+                        <p class="text-[10px] text-zinc-400">PILIH DURASI DAN HARGA</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="detailDurationGrid">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- LANGKAH 2: DETAIL ORDER & METODE PEMBAYARAN -->
+            <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl p-5 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-rose-600/15 border border-rose-500/30 flex items-center justify-center text-rose-500">
+                        <i class="fa-solid fa-file-invoice text-sm"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-500">LANGKAH 2</span>
+                        <h3 class="text-sm font-black text-white uppercase">DETAIL ORDER</h3>
+                        <p class="text-[10px] text-zinc-400">LENGKAPI INFORMASI PEMESANAN</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">NOMOR WHATSAPP / HP</label>
+                    <div class="flex items-center bg-[#121214] border border-[#2e2e36] focus-within:border-rose-500 rounded-xl overflow-hidden">
+                        <span class="px-3 py-2.5 bg-[#19191d] border-r border-[#2e2e36] text-xs font-bold text-zinc-300 shrink-0">🇮🇩 +62</span>
+                        <input type="text" id="detailContactInput" placeholder="Contoh: 8123456789" class="w-full bg-transparent px-3 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">CATATAN (OPSIONAL) <span class="ml-1 px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 text-[9px]">OPSIONAL</span></label>
+                    <div class="flex items-center bg-[#121214] border border-[#2e2e36] focus-within:border-rose-500 rounded-xl overflow-hidden px-3">
+                        <i class="fa-solid fa-pen text-zinc-500 text-xs mr-2.5"></i>
+                        <input type="text" id="detailNoteInput" placeholder="Referensi pesanan Anda" class="w-full bg-transparent py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">KODE VOUCHER <span class="ml-1 px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 text-[9px]">OPSIONAL</span></label>
+                    <div class="flex gap-2">
+                        <div class="flex-1 flex items-center bg-[#121214] border border-[#2e2e36] focus-within:border-rose-500 rounded-xl px-3">
+                            <i class="fa-solid fa-ticket text-zinc-500 text-xs mr-2.5"></i>
+                            <input type="text" id="detailVoucherInput" placeholder="Masukin Kode Voucher" class="w-full bg-transparent py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none uppercase">
+                        </div>
+                        <button type="button" onclick="applyDetailVoucher()" class="px-4 py-2.5 rounded-xl bg-[#25252c] hover:bg-[#303038] border border-[#35353f] text-xs font-bold text-zinc-200 transition">CEK</button>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400"><i class="fa-solid fa-wallet mr-1"></i> METODE PEMBAYARAN</label>
+                    
+                    <!-- QRIS Accordion -->
+                    <div class="rounded-xl bg-[#141417] border border-[#2e2e36] p-3 space-y-2.5">
+                        <div class="flex items-center justify-between text-xs font-black text-white">
+                            <span>QRIS</span>
+                            <i class="fa-solid fa-chevron-up text-zinc-400 text-[10px]"></i>
+                        </div>
+                        <div onclick="selectDetailPayment('QRIS')" id="payOptQRIS" class="cursor-pointer p-3 rounded-xl bg-rose-600/10 border border-rose-500 flex items-center justify-between transition">
+                            <span class="px-2.5 py-1 rounded bg-white text-zinc-950 font-black text-xs tracking-tighter">QRIS</span>
+                            <span class="text-[11px] font-bold text-rose-400">Otomatis Semua E-Wallet & Bank</span>
+                        </div>
+                    </div>
+
+                    <!-- International Payment Accordion -->
+                    <div onclick="selectDetailPayment('International Payment')" id="payOptIntl" class="cursor-pointer rounded-xl bg-[#141417] border border-[#2e2e36] hover:border-zinc-500 p-3 flex items-center justify-between text-xs font-black text-white transition">
+                        <span>International Payment</span>
+                        <i class="fa-solid fa-chevron-down text-zinc-400 text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- Summary Harga Terpilih -->
+                <div id="detailSelectedSummary" class="p-3 rounded-xl bg-[#131316] border border-[#27272f] flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase text-zinc-500 block">Paket Terpilih</span>
+                        <span id="detailSummaryLabel" class="text-xs font-black text-white">Langganan KTL 1 Hari</span>
+                    </div>
+                    <div class="text-right">
+                        <span id="detailSummaryOldPrice" class="hidden text-[10px] text-zinc-500 line-through block">Rp 15.000</span>
+                        <span id="detailSummaryPrice" class="text-sm font-black text-rose-500">Rp 15.000</span>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-rose-950/20 border border-rose-500/30 text-[11px] text-zinc-300 text-center">
+                    Tanpa login tetap bisa beli — lacak via invoice. <button type="button" onclick="openAuthModal('login')" class="text-rose-400 font-bold underline">Masuk</button> untuk harga reseller & riwayat pesanan.
+                </div>
+
+                <button type="button" onclick="submitDetailOrder()" class="btn-shine w-full py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-rose-950/50 transition active:scale-95 flex items-center justify-center gap-2">
+                    <span>Cek & Konfirmasi Pesanan</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- GRUP TELEGRAM & DOWNLOAD -->
+            <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl p-5 space-y-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-rose-600/20 border border-rose-500/40 flex items-center justify-center text-rose-500">
+                        <i class="fa-solid fa-download"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-black text-white uppercase">GRUP TELEGRAM & FILE LOADER</h3>
+                        <p class="text-xs text-zinc-400">Gabung komunitas untuk info update & unduh installer produk ini.</p>
+                    </div>
+                </div>
+                <a href="https://telegram.org" target="_blank" class="btn-shine w-full py-3 rounded-xl bg-[#24242b] hover:bg-rose-600 border border-rose-500/40 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-download"></i>
+                    <span>DOWNLOAD LOADER / APK</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- ==================== VIEW 2: LACAK PESANAN & AUTO-GENERATE KEY RECOVERY ==================== -->
+        <div id="viewTrack" class="hidden space-y-5 animate-fade-up">
+            <button onclick="switchView('home')" class="inline-flex items-center gap-2 text-xs font-bold text-zinc-400 hover:text-white transition group">
+                <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i> Kembali ke Katalog
+            </button>
+
+            <!-- Track Order Card -->
+            <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl p-5 shadow-xl space-y-4">
+                <div class="flex items-start gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-rose-600/15 border border-rose-500/30 flex items-center justify-center text-rose-500 shrink-0">
+                        <i class="fa-solid fa-magnifying-glass-dollar text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-black text-white tracking-tight">Lacak Pesanan & Ambil Key</h1>
+                        <p class="text-xs text-zinc-400 mt-0.5 leading-relaxed">
+                            Browser tertutup setelah bayar atau lupa menyimpan License Key? Masukkan <b>Nomor Invoice</b> atau <b>Nomor WhatsApp / Email</b> yang digunakan saat membeli.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Search Form -->
+                <div class="space-y-3 pt-1">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Nomor Invoice / Email / WhatsApp</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="trackQueryInput" placeholder="Contoh: KTL-123456 atau 08123456789" class="flex-1 bg-[#121214] border border-[#2e2e36] focus:border-rose-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none transition">
+                            <button onclick="searchOrder()" class="btn-shine px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-rose-950/50 transition shrink-0 active:scale-95">
+                                Lacak
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Result Area -->
+                <div id="trackResultContainer" class="hidden pt-2 border-t border-[#2a2a32] animate-fade-up"></div>
+            </div>
+
+            <!-- Riwayat Pesanan Otomatis di Perangkat Ini -->
+            <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-black uppercase tracking-wider text-zinc-300 flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-rose-500"></i> Riwayat Key Tersimpan di Browser Ini
+                    </h2>
+                    <span class="text-[10px] text-rose-400 font-semibold flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span> Auto-Recovery
+                    </span>
+                </div>
+                <p class="text-[11px] text-zinc-400">
+                    Setiap transaksi yang berhasil di perangkat ini otomatis dicadangkan di bawah agar tetap aman meskipun tab tertutup.
+                </p>
+                <div id="localOrdersList" class="space-y-2.5 pt-1"></div>
+            </div>
+        </div>
+
+        <!-- ==================== VIEW 3: AREA MEMBER (PERLU LOGIN) ==================== -->
+        <div id="viewMember" class="hidden space-y-4 animate-fade-up">
+            <!-- Sub-Navigation Tabs (Beranda, Paket, Pengaturan, Pesanan, Reset Key) -->
+            <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl px-2 py-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar">
+                <button onclick="switchMemberTab('beranda')" data-mtab="beranda" class="member-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap text-rose-400 bg-rose-600/15 border-b-2 border-rose-500 transition">
+                    Beranda
+                </button>
+                <button onclick="switchMemberTab('paket')" data-mtab="paket" class="member-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-zinc-400 hover:text-white transition">
+                    Paket
+                </button>
+                <button onclick="switchMemberTab('pengaturan')" data-mtab="pengaturan" class="member-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-zinc-400 hover:text-white transition">
+                    Pengaturan
+                </button>
+                <button onclick="switchMemberTab('pesanan')" data-mtab="pesanan" class="member-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-zinc-400 hover:text-white transition">
+                    Pesanan
+                </button>
+                <button onclick="switchMemberTab('reset-key')" data-mtab="reset-key" class="member-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-zinc-400 hover:text-white transition">
+                    Reset Key
+                </button>
+            </div>
+
+            <!-- TAB 1: BERANDA AKUN MEMBER -->
+            <div id="mtab-beranda" class="member-tab-content space-y-4 animate-fade-up">
+                <div>
+                    <h1 class="text-xl font-black text-white tracking-tight uppercase">AKUN MEMBER</h1>
+                    <p class="text-xs text-zinc-400">Ringkasan aktivitas dan informasi akun Ktl Cheatz Anda.</p>
+                </div>
+
+                <!-- Card Total Pesanan -->
+                <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl p-5">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">TOTAL PESANAN</span>
+                    <div id="memberTotalOrdersCount" class="text-3xl font-black text-white mt-1">0</div>
+                </div>
+
+                <!-- Card Informasi Akun -->
+                <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl p-5 space-y-3">
+                    <h3 class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">INFORMASI AKUN</h3>
+                    <div>
+                        <span class="text-[11px] text-zinc-500">Nama Lengkap</span>
+                        <p id="memberInfoName" class="text-sm font-black text-white">Member KTL</p>
+                    </div>
+                    <div>
+                        <span class="text-[11px] text-zinc-500">Level</span>
+                        <p id="memberInfoLevel" class="text-sm font-black text-rose-400">Member</p>
+                    </div>
+                    <div>
+                        <span class="text-[11px] text-zinc-500">No. Whatsapp / Email</span>
+                        <p id="memberInfoContact" class="text-sm font-bold text-white">-</p>
+                    </div>
+                    <div>
+                        <span class="text-[11px] text-zinc-500">Terdaftar</span>
+                        <p id="memberInfoJoined" class="text-xs font-bold text-zinc-300">-</p>
+                    </div>
+                </div>
+
+                <!-- Card Pembelian Terbaru -->
+                <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-black uppercase tracking-wider text-white">PEMBELIAN TERBARU</h3>
+                        <button onclick="switchMemberTab('pesanan')" class="text-[11px] font-extrabold text-rose-500 hover:underline">LIHAT SEMUA</button>
+                    </div>
+                    <div id="memberRecentOrdersList" class="space-y-2.5"></div>
+                </div>
+            </div>
+
+            <!-- TAB 2: PAKET RESELLER / VIP -->
+            <div id="mtab-paket" class="member-tab-content hidden space-y-4 animate-fade-up">
+                <div>
+                    <h1 class="text-xl font-black text-white tracking-tight uppercase">PILIH PAKET</h1>
+                    <p class="text-xs text-zinc-400">Level akun Anda saat ini: <b id="paketCurrentLevel" class="text-rose-400">Member</b>. Upgrade untuk harga reseller & prioritas antrian.</p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl p-5 space-y-3">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="text-xl font-black text-white">Rp 100.000</div>
+                                <div class="text-xs font-black text-rose-500 uppercase mt-0.5">RESELLER VIP</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-600/20 text-rose-400 text-[10px] font-black">DISKON 35%</span>
+                        </div>
+                        <p class="text-xs text-zinc-400">Akses VIP dengan potongan harga maksimal untuk semua produk Ktl Cheatz & kuota Reset Key 3x/hari.</p>
+                        <button onclick="selectResellerTier('RESELLER VIP', 100000)" class="w-full py-2.5 rounded-xl bg-[#24242b] hover:bg-rose-600 border border-[#35353f] hover:border-rose-500 text-white text-xs font-extrabold transition">
+                            Pilih Paket
+                        </button>
+                    </div>
+
+                    <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl p-5 space-y-3">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="text-xl font-black text-white">Rp 85.000</div>
+                                <div class="text-xs font-black text-rose-500 uppercase mt-0.5">RESELLER PREMIUM</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-400 text-[10px] font-black">DISKON 25%</span>
+                        </div>
+                        <p class="text-xs text-zinc-400">Harga khusus reseller, prioritas bantuan admin, dan benefit penjualan panel.</p>
+                        <button onclick="selectResellerTier('RESELLER PREMIUM', 85000)" class="w-full py-2.5 rounded-xl bg-[#24242b] hover:bg-rose-600 border border-[#35353f] hover:border-rose-500 text-white text-xs font-extrabold transition">
+                            Pilih Paket
+                        </button>
+                    </div>
+
+                    <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl p-5 space-y-3">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="text-xl font-black text-white">Rp 50.000</div>
+                                <div class="text-xs font-black text-rose-500 uppercase mt-0.5">RESELLER BASIC</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-400 text-[10px] font-black">DISKON 15%</span>
+                        </div>
+                        <p class="text-xs text-zinc-400">Cocok untuk pemula yang ingin mulai berjualan kembali lisensi Ktl Cheatz.</p>
+                        <button onclick="selectResellerTier('RESELLER BASIC', 50000)" class="w-full py-2.5 rounded-xl bg-[#24242b] hover:bg-rose-600 border border-[#35353f] hover:border-rose-500 text-white text-xs font-extrabold transition">
+                            Pilih Paket
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: PENGATURAN AKUN -->
+            <div id="mtab-pengaturan" class="member-tab-content hidden space-y-4 animate-fade-up">
+                <div>
+                    <h1 class="text-xl font-black text-white tracking-tight uppercase">PENGATURAN AKUN</h1>
+                    <p class="text-xs text-zinc-400">Perbarui nama profil, nomor WhatsApp pemulihan key, atau kata sandi Anda.</p>
+                </div>
+
+                <form onsubmit="saveMemberSettings(event)" class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl p-5 space-y-4">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">NAMA LENGKAP / USERNAME</label>
+                        <input type="text" id="settingNameInput" required class="w-full bg-[#121214] border border-[#2e2e36] focus:border-rose-500 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">NO. WHATSAPP / EMAIL</label>
+                        <input type="text" id="settingContactInput" required class="w-full bg-[#121214] border border-[#2e2e36] focus:border-rose-500 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">PASSWORD BARU <span class="text-zinc-600">(OPSIONAL)</span></label>
+                        <input type="password" id="settingPasswordInput" placeholder="Kosongkan jika tidak ingin mengganti" class="w-full bg-[#121214] border border-[#2e2e36] focus:border-rose-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none">
+                    </div>
+                    <button type="submit" class="btn-shine w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-rose-950/40 transition active:scale-95">
+                        Simpan Perubahan
+                    </button>
+                </form>
+            </div>
+
+            <!-- TAB 4: PESANAN SAYA -->
+            <div id="mtab-pesanan" class="member-tab-content hidden space-y-4 animate-fade-up">
+                <div>
+                    <h1 class="text-xl font-black text-white tracking-tight uppercase">PESANAN SAYA</h1>
+                    <p class="text-xs text-zinc-400">Riwayat lengkap pembelian lisensi & produk digital Anda.</p>
+                </div>
+                <div id="memberAllOrdersList" class="space-y-3"></div>
+            </div>
+
+            <!-- TAB 5: RESET KEY (HWID) -->
+            <div id="mtab-reset-key" class="member-tab-content hidden space-y-4 animate-fade-up">
+                <div>
+                    <h1 class="text-xl font-black text-white tracking-tight uppercase">RESET KEY</h1>
+                    <p class="text-xs text-zinc-400">Pilih produk, masukkan key, lalu reset HWID. Batas 1x per produk per hari (reset 00.00 WIB).</p>
+                </div>
+
+                <!-- Step 1: Pilih Produk -->
+                <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl p-5 space-y-3">
+                    <h3 class="text-xs font-black uppercase tracking-wider text-zinc-300">1. PILIH PRODUK</h3>
+                    <p class="text-[11px] text-zinc-400">Reset hanya bisa dilakukan satu kali untuk tiap produk per hari. Kuota direset otomatis setiap 00.00 WIB.</p>
+                    <div class="grid grid-cols-2 gap-2.5 pt-1" id="resetProductButtons">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- Step 2: Masukkan Key -->
+                <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl p-5 space-y-3">
+                    <h3 class="text-xs font-black uppercase tracking-wider text-zinc-300">2. MASUKKAN KEY</h3>
+                    <p class="text-[11px] text-zinc-400">Pilih produk terlebih dahulu, lalu masukkan License Key yang ingin direset HWID-nya.</p>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">KEY</label>
+                        <input type="text" id="resetKeyInput" placeholder="Contoh: KTL-30D-8F9A-2B1C" class="w-full bg-[#121214] border border-[#2e2e36] focus:border-rose-500 rounded-xl px-3.5 py-3 font-mono text-xs text-white placeholder-zinc-600 focus:outline-none">
+                    </div>
+                    <button type="button" onclick="executeResetKey()" class="btn-shine w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-rose-950/50 transition active:scale-95">
+                        Reset HWID Sekarang
+                    </button>
+                </div>
+
+                <!-- Perhatian -->
+                <div class="bg-rose-950/20 border border-rose-500/30 rounded-2xl p-4 space-y-1">
+                    <h4 class="text-xs font-black text-rose-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Perhatian
+                    </h4>
+                    <p class="text-[11px] text-zinc-300 leading-relaxed">
+                        Pastikan key yang dimasukkan benar dan masih dalam masa aktif. Fitur Reset Key hanya melepas ikatan perangkat lama (HWID) agar bisa dipakai di HP baru Anda.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== VIEW 4: OWNER DASHBOARD (KHUSUS ROLE OWNER) ==================== -->
+        <div id="viewOwner" class="hidden space-y-5 animate-fade-up">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-white">${pkg.name}</span>
-              ${discPercent > 0 ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">-${discPercent}%</span>` : ''}
+                <div>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/40 text-amber-400 text-[10px] font-black uppercase tracking-wider mb-1">
+                        <i class="fa-solid fa-crown"></i> AKSES KHUSUS OWNER
+                    </div>
+                    <h1 class="text-xl font-black text-white tracking-tight uppercase">OWNER DASHBOARD</h1>
+                    <p class="text-xs text-zinc-400">Kontrol diskon katalog Langganan KTL Cheatz serta status & limit pembelian reseller.</p>
+                </div>
+                <button onclick="switchView('home')" class="px-3 py-2 rounded-xl bg-[#222227] hover:bg-[#2c2c33] border border-[#32323b] text-xs font-bold text-zinc-300 transition">
+                    <i class="fa-solid fa-store mr-1"></i> Katalog
+                </button>
             </div>
-            ${discPercent > 0 ? `<div class="text-[10px] text-zinc-500 line-through mt-0.5">${formatRp(basePrice)}</div>` : ''}
-            <div class="text-xs font-black text-rose-400 mt-0.5">${formatRp(finalPrice)}</div>
-            <div class="text-[10px] text-emerald-400 mt-1">Unlimited Stok</div>
-          </button>
-        `;
-      }).join('');
-      updateOrderSummary();
-    }
 
-    function selectCheckoutPkg(pkgId) {
-      selectedPkgId = pkgId;
-      renderCheckout();
-    }
+            <!-- 1. PENGATURAN DISKON PAKET LANGGANAN -->
+            <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl p-5 space-y-4 shadow-xl">
+                <div class="flex items-center justify-between border-b border-[#2a2a32] pb-3">
+                    <div>
+                        <h2 class="text-sm font-black text-white uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-percent text-rose-500"></i> Pengaturan Diskon Paket Reseller
+                        </h2>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">Atur persentase diskon (%) tiap paket. Harga akhir dihitung otomatis dari harga dasar.</p>
+                    </div>
+                    <button type="button" onclick="saveOwnerDiscounts()" class="btn-shine px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black uppercase tracking-wider shadow-md transition active:scale-95">
+                        Simpan Diskon
+                    </button>
+                </div>
 
+                <div id="ownerDiscountList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- 2. MANAJEMEN RESELLER (BAN, FREEZE, UNFREEZE, BATAS PEMBELIAN) -->
+            <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl p-5 space-y-4 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#2a2a32] pb-3">
+                    <div>
+                        <h2 class="text-sm font-black text-white uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-users-gear text-amber-400"></i> Manajemen Akun & Limit Reseller
+                        </h2>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">Kelola status (Aktif, Frozen, Banned) serta batas pembelian paket/key dari sistem utama.</p>
+                    </div>
+                    <button type="button" onclick="openAddResellerPrompt()" class="px-3.5 py-2 rounded-xl bg-[#25252c] hover:bg-[#303038] border border-[#383842] text-xs font-bold text-white transition shrink-0">
+                        <i class="fa-solid fa-user-plus text-rose-500 mr-1"></i> Tambah Reseller
+                    </button>
+                </div>
+
+                <div id="ownerResellerList" class="space-y-3">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-[#161619] border-t border-[#2a2a32] text-zinc-300 mt-auto">
+        <div class="max-w-3xl mx-auto px-4 py-8 space-y-6">
+            <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-white rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 22H33L28 45L47 22H63L41 48L56 78H40L29 54L24 78H10L18 22Z" fill="#09090b"/>
+                            <path d="M62 22H92L89 35H71L66 65H84L81 78H52C49 78 48 75 49 71L57 29C58 24 60 22 62 22Z" fill="#e11d48"/>
+                            <path d="M12 52L94 42L92 47L10 57L12 52Z" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-black text-base tracking-tight leading-none">
+                            <span class="text-white">KTL</span> <span class="text-rose-500">CHEATZ</span>
+                        </div>
+                        <span class="text-[9px] text-zinc-500 font-semibold uppercase tracking-wider">AUTOMATIC LICENSE & TOOL STORE</span>
+                    </div>
+                </div>
+                <p class="text-xs text-zinc-400 leading-relaxed max-w-md">
+                    Ktl Cheatz adalah platform penyedia lisensi mod, panel optimasi, dan tool game dengan sistem pengiriman key otomatis 24 jam, harga terjangkau, dan dukungan penuh.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h4 class="text-[11px] font-black uppercase tracking-widest text-white">IKUTI KAMI</h4>
+                <div class="flex items-center gap-2.5">
+                    <a href="#" class="w-9 h-9 rounded-full bg-[#24242a] hover:bg-rose-600 border border-[#32323b] flex items-center justify-center text-white transition-all duration-200 hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-[#24242a] hover:bg-rose-600 border border-[#32323b] flex items-center justify-center text-white transition-all duration-200 hover:-translate-y-0.5">
+                        <i class="fa-brands fa-telegram"></i>
+                    </a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-[#24242a] hover:bg-rose-600 border border-[#32323b] flex items-center justify-center text-white transition-all duration-200 hover:-translate-y-0.5">
+                        <i class="fa-brands fa-discord"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <h4 class="text-[11px] font-black uppercase tracking-widest text-white">METODE PEMBAYARAN OTOMATIS</h4>
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="px-3.5 py-2 rounded-lg bg-white text-zinc-950 font-black text-xs tracking-tighter">QRIS</div>
+                    <div class="px-3.5 py-2 rounded-lg bg-[#24242a] border border-[#32323b] text-white font-bold text-xs">DANA</div>
+                    <div class="px-3.5 py-2 rounded-lg bg-[#24242a] border border-[#32323b] text-white font-bold text-xs">GOPAY</div>
+                    <div class="px-3.5 py-2 rounded-lg bg-[#24242a] border border-[#32323b] text-white font-bold text-xs">SHOPEEPAY</div>
+                    <div class="px-3.5 py-2 rounded-lg bg-[#24242a] border border-[#32323b] text-white font-bold text-xs">VA BANK</div>
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-[#24242a] flex flex-col items-center gap-3 text-center">
+                <p class="text-[11px] font-bold tracking-wider text-zinc-500 uppercase">
+                    &copy; 2026 KTL CHEATZ. ALL RIGHTS RESERVED.
+                </p>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1e1e24] border border-[#2f2f38]">
+                    <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                    <span class="text-[10px] font-extrabold tracking-wider text-zinc-300 uppercase">SISTEM AUTO-KEY OPERASIONAL NORMAL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING LIVE PURCHASE NOTIFICATION ==================== -->
+    <div id="liveToast" class="fixed bottom-4 left-4 z-30 max-w-[260px] bg-[#1e1e24]/95 backdrop-blur-md border border-[#34343e] rounded-2xl p-2.5 shadow-2xl flex items-center gap-2.5 transition-all duration-500 ease-out translate-y-24 opacity-0 pointer-events-none">
+        <div class="w-10 h-10 rounded-xl bg-rose-600/20 border border-rose-500/40 flex items-center justify-center text-rose-500 shrink-0 font-black text-xs">
+            KC
+        </div>
+        <div class="min-w-0">
+            <p class="text-[9px] font-bold uppercase tracking-wider text-zinc-400">SESEORANG BARU SAJA MEMBELI</p>
+            <p id="liveToastProduct" class="text-xs font-extrabold text-white truncate">KTL VIP ROOT 30 HARI</p>
+            <p class="text-[10px] font-bold text-rose-500 flex items-center gap-1 mt-0.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> <span id="liveToastTime">BARU SAJA</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING BANTUAN BUTTON ==================== -->
+    <div class="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-2">
+        <div id="helpMenuPopup" class="hidden flex-col gap-2 mb-1 animate-fade-up">
+            <a href="https://telegram.org" target="_blank" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#24242b] hover:bg-[#2f3f38] border border-rose-500/40 text-white text-xs font-extrabold uppercase shadow-xl transition">
+                <i class="fa-brands fa-telegram text-rose-500 text-sm"></i> Telegram Center
+            </a>
+            <a href="https://whatsapp.com" target="_blank" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#24242b] hover:bg-[#2f2f38] border border-rose-500/40 text-white text-xs font-extrabold uppercase shadow-xl transition">
+                <i class="fa-brands fa-whatsapp text-rose-500 text-sm"></i> WhatsApp Support
+            </a>
+        </div>
+        <button onclick="toggleHelpPopup()" class="btn-shine flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-rose-950/60 transition-all duration-200 active:scale-95">
+            <i id="helpBtnIcon" class="fa-solid fa-circle-question text-sm"></i>
+            <span>BANTUAN</span>
+        </button>
+    </div>
+
+    <!-- ==================== MODAL ORDER & AUTO-GENERATE KEY ==================== -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 transition-opacity duration-200">
+        <div class="animate-modal-in bg-[#1b1b1f] border border-[#32323c] w-full max-w-md rounded-2xl overflow-hidden shadow-2xl">
+            <div class="px-5 py-4 bg-[#161619] border-b border-[#2a2a32] flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-rose-500">INSTANT CHECKOUT</span>
+                    <h3 id="modalProductTitle" class="text-base font-black text-white">NAMA PRODUK</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-lg bg-[#24242a] hover:bg-[#303038] text-zinc-400 hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Step 1: Pilih Durasi & Kontak -->
+            <div id="checkoutStepForm" class="p-5 space-y-4">
+                <div class="bg-[#131316] border border-[#27272f] rounded-xl p-3.5 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-zinc-400">Paket Dipilih</span>
+                        <span id="modalSelectedPkgName" class="text-xs font-black text-white">1 Hari</span>
+                    </div>
+                    <div id="modalDiscountRow" class="hidden flex items-center justify-between text-[11px]">
+                        <span class="text-zinc-500">Harga Asli / Diskon Owner</span>
+                        <span><s id="modalOriginalPrice" class="text-zinc-500 mr-1.5">Rp 15.000</s><span id="modalDiscountTag" class="px-1.5 py-0.5 rounded bg-rose-600/20 text-rose-400 font-black">-0%</span></span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">WhatsApp / Email (Untuk Lacak Key)</label>
+                    <input type="text" id="buyerContactInput" placeholder="Contoh: 08123456789 atau user@gmail.com" class="w-full bg-[#121214] border border-[#2e2e36] focus:border-rose-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none transition">
+                    <p class="text-[10px] text-zinc-500 mt-1">Digunakan untuk mengambil kembali License Key Anda jika halaman tertutup.</p>
+                </div>
+
+                <div class="bg-[#131316] border border-[#27272f] rounded-xl p-3 flex items-center justify-between">
+                    <span class="text-xs font-semibold text-zinc-400">Total Pembayaran</span>
+                    <span id="modalTotalPrice" class="text-base font-black text-rose-500">Rp 10.000</span>
+                </div>
+
+                <button onclick="processOrderAndGenerateKey()" class="btn-shine w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-rose-950/50 transition-all duration-200 active:scale-95">
+                    Bayar & Generate Key Otomatis
+                </button>
+            </div>
+
+            <!-- Step 2: Key Berhasil Di-Generate -->
+            <div id="checkoutStepSuccess" class="hidden p-5 space-y-4 animate-fade-up">
+                <div class="text-center space-y-1">
+                    <div class="w-12 h-12 rounded-full bg-rose-600/20 border border-rose-500/40 text-rose-500 flex items-center justify-center mx-auto mb-2">
+                        <i class="fa-solid fa-check text-xl"></i>
+                    </div>
+                    <h4 class="text-base font-black text-white">Pembayaran Berhasil!</h4>
+                    <p class="text-xs text-zinc-400">License Key Anda telah dibuat otomatis dan tersimpan di menu <b>Lacak Pesanan</b>.</p>
+                </div>
+
+                <div class="bg-[#121214] border border-rose-500/40 rounded-xl p-3.5 space-y-2.5">
+                    <div class="flex justify-between text-[11px]">
+                        <span class="text-zinc-500">No. Invoice:</span>
+                        <span id="genInvoiceCode" class="font-mono font-bold text-zinc-200">KTL-882910</span>
+                    </div>
+                    <div class="flex justify-between text-[11px]">
+                        <span class="text-zinc-500">Durasi Aktif:</span>
+                        <span id="genDurationText" class="font-bold text-rose-400">1 Hari</span>
+                    </div>
+                    <div class="pt-1 border-t border-[#24242a]">
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">LICENSE KEY ANDA:</span>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="genLicenseKey" readonly class="w-full bg-[#1b1b1f] border border-[#2e2e36] rounded-lg px-3 py-2 font-mono text-xs font-black text-rose-400 focus:outline-none">
+                            <button onclick="copyGeneratedKey()" class="px-3 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shrink-0 transition active:scale-95">
+                                <i class="fa-regular fa-copy"></i> Salin
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="closeCheckoutModal(); switchView('track')" class="py-2.5 px-3 rounded-xl bg-[#24242a] hover:bg-[#2e2e36] text-zinc-200 text-xs font-bold transition">
+                        Lihat di Lacak Pesanan
+                    </button>
+                    <button onclick="closeCheckoutModal()" class="py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                        Selesai
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HALAMAN PENUH LOGIN & REGISTER (SESUAI REFERENSI) ==================== -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#121215] bg-[radial-gradient(ellipse_at_top,_rgba(225,29,72,0.12),_transparent_60%)] p-4">
+        <div class="min-h-full flex flex-col items-center justify-center py-6">
+            <!-- Main Auth Card -->
+            <div class="animate-modal-in bg-[#1e1e23] border border-[#2f2f38] w-full max-w-[390px] rounded-[28px] p-6 sm:p-7 shadow-2xl space-y-5">
+                <!-- Brand Header Centered -->
+                <div class="flex flex-col items-center text-center space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-md border border-zinc-300">
+                            <svg class="w-6 h-6" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 22H33L28 45L47 22H63L41 48L56 78H40L29 54L24 78H10L18 22Z" fill="#09090b"/>
+                                <path d="M62 22H92L89 35H71L66 65H84L81 78H52C49 78 48 75 49 71L57 29C58 24 60 22 62 22Z" fill="#e11d48"/>
+                                <path d="M12 52L94 42L92 47L10 57L12 52Z" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <div class="flex items-center gap-1 tracking-tight text-lg font-black">
+                            <span class="text-white">KTL</span>
+                            <span class="text-rose-500">CHEATZ</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 id="authModalTitle" class="text-2xl font-black text-white tracking-tight">Selamat datang kembali</h3>
+                        <p id="authModalSubtitle" class="text-xs text-zinc-400 mt-1">Masuk dengan email dan kata sandi Anda.</p>
+                    </div>
+                </div>
+
+                <!-- Form Inputs -->
+                <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
+                    <!-- Register Only: Nama Lengkap -->
+                    <div id="authNameWrapper" class="hidden">
+                        <input type="text" id="authNameInput" placeholder="Nama lengkap" class="w-full bg-[#2b2b31] border border-[#3c3c46] focus:border-rose-500 rounded-2xl px-4 py-3 text-sm text-white placeholder-zinc-400 focus:outline-none transition">
+                    </div>
+
+                    <!-- Register Only: Nomor WhatsApp -->
+                    <div id="authWaWrapper" class="hidden">
+                        <input type="tel" id="authWaInput" placeholder="Nomor WhatsApp (628...)" class="w-full bg-[#2b2b31] border border-[#3c3c46] focus:border-rose-500 rounded-2xl px-4 py-3 text-sm text-white placeholder-zinc-400 focus:outline-none transition">
+                    </div>
+
+                    <!-- Email (Login & Register) -->
+                    <div>
+                        <input type="email" id="authEmailInput" required placeholder="Email" class="w-full bg-[#2b2b31] border border-[#3c3c46] focus:border-rose-500 rounded-2xl px-4 py-3 text-sm text-white placeholder-zinc-400 focus:outline-none transition">
+                    </div>
+
+                    <!-- Kata Sandi -->
+                    <div>
+                        <input type="password" id="authPasswordInput" required placeholder="Kata sandi" class="w-full bg-[#2b2b31] border border-[#3c3c46] focus:border-rose-500 rounded-2xl px-4 py-3 text-sm text-white placeholder-zinc-400 focus:outline-none transition">
+                    </div>
+
+                    <!-- Register Only: Ulangi Kata Sandi -->
+                    <div id="authConfirmPassWrapper" class="hidden">
+                        <input type="password" id="authConfirmPassInput" placeholder="Ulangi kata sandi" class="w-full bg-[#2b2b31] border border-[#3c3c46] focus:border-rose-500 rounded-2xl px-4 py-3 text-sm text-white placeholder-zinc-400 focus:outline-none transition">
+                    </div>
+
+                    <!-- Login Only: Ingat Saya & Lupa Kata Sandi -->
+                    <div id="authLoginExtras" class="flex items-center justify-between pt-0.5 px-1 text-xs">
+                        <label class="inline-flex items-center gap-2 text-zinc-400 cursor-pointer select-none">
+                            <input type="checkbox" id="rememberMeCheck" checked class="w-4 h-4 rounded-full accent-rose-600 bg-[#2b2b31] border-[#3c3c46]">
+                            <span>Ingat saya</span>
+                        </label>
+                        <button type="button" onclick="showToastMessage('Hubungi Admin WhatsApp/Telegram untuk reset kata sandi akun Anda.')" class="text-rose-500 hover:text-rose-400 font-bold">
+                            Lupa kata sandi?
+                        </button>
+                    </div>
+
+                    <!-- Cloudflare Verification Widget Simulation -->
+                    <div onclick="triggerCfVerification()" class="cursor-pointer bg-[#232328] border border-[#383842] rounded-xl px-3.5 py-2.5 flex items-center justify-between select-none transition hover:border-zinc-500">
+                        <div class="flex items-center gap-3">
+                            <div id="cfSpinnerIcon" class="w-6 h-6 rounded-full border-2 border-dashed border-rose-500 animate-spin flex items-center justify-center"></div>
+                            <div id="cfCheckIcon" class="hidden w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs shadow">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <span id="cfStatusText" class="text-xs font-semibold text-zinc-300">Melakukan verifikasi...</span>
+                        </div>
+                        <div class="text-right leading-none">
+                            <div class="flex items-center justify-end gap-1 text-orange-400 text-xs font-black">
+                                <i class="fa-solid fa-cloud"></i>
+                            </div>
+                            <span class="text-[8px] font-black tracking-wider text-zinc-300 block mt-0.5">CLOUDFLARE</span>
+                            <span class="text-[7px] text-zinc-500 underline">Privasi • Bantuan</span>
+                        </div>
+                    </div>
+
+                    <!-- Primary Action Button -->
+                    <button type="submit" id="authSubmitBtn" class="btn-shine w-full py-3.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-sm shadow-lg shadow-rose-950/60 transition active:scale-95 flex items-center justify-center gap-2 mt-1">
+                        <span id="authSubmitLabel">Masuk</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+
+                    <!-- Google OAuth Button -->
+                    <button type="button" onclick="handleGoogleAuth()" class="w-full py-3 rounded-full bg-[#2a2a30] hover:bg-[#33333b] border border-[#3a3a44] text-white font-bold text-xs flex items-center justify-center gap-2.5 transition active:scale-95">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24">
+                            <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+                            <path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/>
+                            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/>
+                        </svg>
+                        <span id="authGoogleLabel">Masuk dengan Google</span>
+                    </button>
+                </form>
+
+                <!-- Footer Switch & Back to Home -->
+                <div class="text-center space-y-2.5 pt-1">
+                    <p class="text-xs text-zinc-400">
+                        <span id="authSwitchPrompt">Belum punya akun?</span>
+                        <button type="button" id="authSwitchBtn" onclick="toggleAuthMode()" class="text-rose-500 font-bold underline hover:text-rose-400 ml-1">Daftar, gratis!</button>
+                    </p>
+                    <p id="registerTermsText" class="hidden text-[10px] text-zinc-500 leading-relaxed px-2">
+                        Dengan mendaftar, Anda menyetujui syarat ketentuan dan kebijakan privasi KTL CHEATZ.
+                    </p>
+                    <div>
+                        <button type="button" onclick="closeAuthModal()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-400 hover:text-white transition">
+                            <i class="fa-solid fa-arrow-left text-[10px]"></i> Kembali ke beranda
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Community Badge Bottom (Login View) -->
+            <div id="authCommunityBadge" class="mt-6 text-center space-y-2.5 animate-fade-up">
+                <p class="text-xs text-zinc-400">Bergabung dengan <b class="text-white">10K+</b> gamer aktif</p>
+                <div class="flex items-center justify-center -space-x-2">
+                    <span class="w-8 h-8 rounded-full bg-rose-600 border-2 border-[#121215] flex items-center justify-center text-[10px] font-black text-white">KT</span>
+                    <span class="w-8 h-8 rounded-full bg-blue-600 border-2 border-[#121215] flex items-center justify-center text-[10px] font-black text-white">MR</span>
+                    <span class="w-8 h-8 rounded-full bg-emerald-600 border-2 border-[#121215] flex items-center justify-center text-[10px] font-black text-white">SA</span>
+                    <span class="w-8 h-8 rounded-full bg-purple-600 border-2 border-[#121215] flex items-center justify-center text-[10px] font-black text-white">DP</span>
+                    <span class="w-8 h-8 rounded-full bg-[#24242b] border-2 border-[#121215] flex items-center justify-center text-[10px] text-zinc-300">
+                        <i class="fa-solid fa-user-group"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Notification Toast -->
+    <div id="customAlert" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-zinc-900 border border-rose-500 text-white text-xs font-bold shadow-2xl flex items-center gap-2 animate-fade-up">
+        <i class="fa-solid fa-circle-info text-rose-500"></i>
+        <span id="customAlertText">Pesan notifikasi</span>
+    </div>
+
+    <!-- Modal Tambah Reseller Manual oleh Owner -->
+    <div id="addResellerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="animate-modal-in bg-[#1b1b1f] border border-[#32323c] w-full max-w-sm rounded-2xl p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-[#2a2a32] pb-3">
+                <h3 class="text-sm font-black text-white uppercase">Tambah Akun Reseller</h3>
+                <button onclick="closeAddResellerModal()" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="submitNewReseller(event)" class="space-y-3">
+                <div>
+                    <label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Nama Reseller</label>
+                    <input type="text" id="newResellerName" required placeholder="Contoh: Reseller Andra" class="w-full bg-[#121214] border border-[#2e2e36] rounded-xl px-3 py-2 text-xs text-white focus:border-rose-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Email / Kontak Login</label>
+                    <input type="email" id="newResellerEmail" required placeholder="reseller@gmail.com" class="w-full bg-[#121214] border border-[#2e2e36] rounded-xl px-3 py-2 text-xs text-white focus:border-rose-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Batas Maksimal Pembelian Paket/Key</label>
+                    <input type="number" id="newResellerLimit" min="1" value="20" required class="w-full bg-[#121214] border border-[#2e2e36] rounded-xl px-3 py-2 text-xs text-white focus:border-rose-500 focus:outline-none">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black uppercase">Simpan Reseller</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+    const SAWERIA_USERNAME = 'CukurukukAseli';
+    const BASE_PACKAGES = [
+      { id: '12h', name: '12 Jam', durationCode: '12H', hours: 12,  basePrice: 10000 },
+      { id: '1d',  name: '1 Hari', durationCode: '1D',  hours: 24,  basePrice: 15000 },
+      { id: '3d',  name: '3 Hari', durationCode: '3D',  hours: 72,  basePrice: 40000 },
+      { id: '7d',  name: '7 Hari', durationCode: '7D',  hours: 168, basePrice: 45000 },
+      { id: '10d', name: '10 Hari', durationCode: '10D', hours: 240, basePrice: 100000 },
+      { id: '30d', name: '30 Hari', durationCode: '30D', hours: 720, basePrice: 250000 }
+    ];
+    let saweriaPollTimer = null;
     function selectPayment(method) {
       selectedPayment = method;
-      ['QRIS', 'VA_BANK'].forEach(m => {
+      ['QRIS', 'EWALLET'].forEach(m => {
         const el = document.getElementById('pay-' + m);
+        if (!el) return;
         if (m === method) {
           el.className = 'p-3 rounded-xl border-2 border-rose-500 bg-rose-500/10 text-left transition';
         } else {
@@ -684,46 +1168,6 @@ syncFromCloud();
         }
       });
     }
-
-    function applyVoucher() {
-      const code = document.getElementById('orderVoucher').value.trim().toUpperCase();
-      const msg = document.getElementById('voucherMsg');
-      msg.classList.remove('hidden');
-      if (code === 'KTLHEMAT') {
-        voucherDiscount = 2000;
-        msg.className = 'text-xs mt-1 text-emerald-400';
-        msg.textContent = 'Voucher berhasil! Potongan Rp2.000 diterapkan.';
-      } else {
-        voucherDiscount = 0;
-        msg.className = 'text-xs mt-1 text-rose-400';
-        msg.textContent = 'Kode voucher tidak valid atau sudah kedaluwarsa.';
-      }
-      updateOrderSummary();
-    }
-
-    function updateOrderSummary() {
-      const pkg = BASE_PACKAGES.find(p => p.id === selectedPkgId);
-      const { basePrice, finalPrice } = getEffectivePrice(pkg);
-      const total = Math.max(0, finalPrice - voucherDiscount);
-      const totalSaved = (basePrice - finalPrice) + voucherDiscount;
-
-      document.getElementById('summaryPkgName').textContent = 'Langganan KTL Cheatz — ' + pkg.name;
-      document.getElementById('summaryBasePrice').textContent = formatRp(basePrice);
-      if (totalSaved > 0) {
-        document.getElementById('summaryDiscountRow').classList.remove('hidden');
-        document.getElementById('summaryDiscountVal').textContent = '-' + formatRp(totalSaved);
-      } else {
-        document.getElementById('summaryDiscountRow').classList.add('hidden');
-      }
-      document.getElementById('summaryTotalPrice').textContent = formatRp(total);
-    }
-
-    function generateLicenseKey(durationCode) {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      const rand = (len) => Array.from({ length: len }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
-      return `KTL-${durationCode}-${rand(4)}-${rand(4)}`;
-    }
-
     async function processOrder() {
       const waRaw = document.getElementById('orderWhatsapp').value.trim();
       if (!waRaw || waRaw.length < 8) {
@@ -745,44 +1189,85 @@ syncFromCloud();
 
       const pkg = BASE_PACKAGES.find(p => p.id === selectedPkgId);
       const { finalPrice } = getEffectivePrice(pkg);
-      const total = Math.max(0, finalPrice - voucherDiscount);
-      const invoice = 'INV-KTL' + Date.now().toString().slice(-7);
-      const key = generateLicenseKey(pkg.durationCode);
+      const total = Math.max(10000, finalPrice - voucherDiscount);
+      const invoice = 'INV-KTL' + Date.now().toString().slice(-6);
       const waFull = '62' + waRaw.replace(/^0+/, '').replace(/^62/, '');
 
-      const newOrder = {
-        invoice,
-        packageId: pkg.id,
-        packageName: 'Langganan KTL Cheatz (' + pkg.name + ')',
-        price: total,
-        whatsapp: waFull,
-        userEmail: currentUser ? currentUser.email : null,
-        key,
-        status: 'SELESAI',
-        createdAt: new Date().toLocaleString('id-ID')
-      };
-
-      ordersDB.unshift(newOrder);
-      localStorage.setItem('ktl_orders', JSON.stringify(ordersDB));
-
-      if (currentUser) {
-        const idx = usersDB.findIndex(u => u.email === currentUser.email);
-        if (idx !== -1) {
-          usersDB[idx].purchasedCount += 1;
-          currentUser = usersDB[idx];
-          localStorage.setItem('ktl_users', JSON.stringify(usersDB));
-          localStorage.setItem('ktl_session', JSON.stringify(currentUser));
-        }
+      // Simpan sesi order ke server agar webhook Saweria bisa mencocokkan paket & WA pembeli
+      try {
+        await fetch('/api/license?action=create-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            invoice,
+            packageId: pkg.id,
+            packageName: 'Langganan KTL Cheatz (' + pkg.name + ')',
+            durationCode: pkg.durationCode,
+            hours: pkg.hours,
+            price: total,
+            whatsapp: waFull,
+            userEmail: currentUser ? currentUser.email : null
+          })
+        });
+      } catch (e) {
+        console.warn('Gagal mendaftarkan pre-order ke server, tetap lanjut ke Saweria.');
       }
 
+      // Bangun URL Saweria dengan nominal & pesan invoice otomatis
+      const saweriaUrl = `https://saweria.co/${SAWERIA_USERNAME}?amount=${total}&message=${encodeURIComponent(invoice)}`;
+
+      // Reset & tampilkan modal pembayaran Saweria
+      document.getElementById('modalStatusBadge').className = 'w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto text-xl font-bold animate-pulse';
+      document.getElementById('modalStatusBadge').textContent = '⏳';
+      document.getElementById('modalHeading').textContent = 'Selesaikan Pembayaran Saweria';
+      document.getElementById('modalSubheading').innerHTML = 'Klik tombol di bawah untuk membayar. <b>Jangan ubah kolom Pesan</b> di Saweria agar key otomatis muncul di sini.';
       document.getElementById('modalInvoice').textContent = invoice;
-      document.getElementById('modalPkg').textContent = newOrder.packageName;
-      document.getElementById('modalKey').textContent = key;
-      if (pkg.mayarUrl) {
-        window.location.href = pkg.mayarUrl;
-} else {
-  alert('Link pembayaran untuk paket ini belum diatur.');
-}
+      document.getElementById('modalPkg').textContent = 'Langganan KTL Cheatz (' + pkg.name + ')';
+      document.getElementById('modalPriceText').textContent = formatRp(total);
+      document.getElementById('saweriaPayBtn').href = saweriaUrl;
+      document.getElementById('modalPayActionBox').classList.remove('hidden');
+      document.getElementById('modalKeyBox').classList.add('hidden');
+      document.getElementById('keyModal').classList.remove('hidden');
+
+      // Buka tab pembayaran Saweria otomatis
+      window.open(saweriaUrl, '_blank', 'noopener,noreferrer');
+
+      // Mulai polling ke /api/license untuk menangkap key segera setelah webhook Saweria masuk
+      if (saweriaPollTimer) clearInterval(saweriaPollTimer);
+      saweriaPollTimer = setInterval(async () => {
+        try {
+          const res = await fetch(`/api/license?action=track&q=${encodeURIComponent(invoice)}`);
+          if (!res.ok) return;
+          const data = await res.json();
+          const paidOrder = (data.results || []).find(o => o.invoice === invoice && o.key);
+
+          if (paidOrder) {
+            clearInterval(saweriaPollTimer);
+            saweriaPollTimer = null;
+
+            ordersDB.unshift(paidOrder);
+            localStorage.setItem('ktl_orders', JSON.stringify(ordersDB));
+
+            if (currentUser) {
+              const idx = usersDB.findIndex(u => u.email === currentUser.email);
+              if (idx !== -1) {
+                usersDB[idx].purchasedCount += 1;
+                currentUser = usersDB[idx];
+                localStorage.setItem('ktl_users', JSON.stringify(usersDB));
+                localStorage.setItem('ktl_session', JSON.stringify(currentUser));
+              }
+            }
+
+            document.getElementById('modalStatusBadge').className = 'w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto text-xl font-bold';
+            document.getElementById('modalStatusBadge').textContent = '✓';
+            document.getElementById('modalHeading').textContent = 'Pembayaran Berhasil!';
+            document.getElementById('modalSubheading').textContent = 'License Key Anda otomatis aktif dan tersimpan di riwayat pesanan.';
+            document.getElementById('modalPayActionBox').classList.add('hidden');
+            document.getElementById('modalKeyBox').classList.remove('hidden');
+            document.getElementById('modalKey').textContent = paidOrder.key;
+          }
+        } catch (err) {}
+      }, 3000);
     }
 
     function copyKey() {
@@ -792,276 +1277,834 @@ syncFromCloud();
     }
 
     function closeKeyModal() {
+      if (saweriaPollTimer) {
+        clearInterval(saweriaPollTimer);
+        saweriaPollTimer = null;
+      }
       document.getElementById('keyModal').classList.add('hidden');
     }
 
-    function renderTrackHistory(filtered = null) {
-      const list = filtered || ordersDB;
-      const container = document.getElementById('trackResults');
-      if (!list.length) {
-        container.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6">Belum ada riwayat pesanan ditemukan.</p>`;
-        return;
-      }
-      container.innerHTML = list.map(o => `
-        <div class="p-4 rounded-xl bg-[#121214] border border-zinc-800 space-y-2 text-xs">
-          <div class="flex items-center justify-between">
-            <span class="font-mono font-bold text-zinc-300">${o.invoice}</span>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-bold text-[10px]">${o.status}</span>
-          </div>
-          <div class="font-extrabold text-white text-sm">${o.packageName}</div>
-          <div class="text-zinc-400">WA: ${o.whatsapp} • ${o.createdAt}</div>
-          <div class="pt-2 flex items-center gap-2">
-            <code class="flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-rose-400 font-mono font-bold select-all">${o.key}</code>
-            <button onclick="navigator.clipboard.writeText('${o.key}'); alert('Key disalin!')" class="px-3 py-2 rounded-lg bg-rose-600 text-white font-bold">Salin</button>
-          </div>
-        </div>
-      `).join('');
-    }
+        // Ambil konfigurasi diskon owner dari penyimpanan / sinkron backend
+        function getOwnerDiscounts() {
+            const saved = JSON.parse(localStorage.getItem('ktl_owner_discounts') || '{}');
+            return {
+                'pkg-12h': Number(saved['pkg-12h'] ?? 0),
+                'pkg-1d':  Number(saved['pkg-1d'] ?? 0),
+                'pkg-3d':  Number(saved['pkg-3d'] ?? 0),
+                'pkg-7d':  Number(saved['pkg-7d'] ?? 0),
+                'pkg-10d': Number(saved['pkg-10d'] ?? 0),
+                'pkg-30d': Number(saved['pkg-30d'] ?? 20)
+            };
+        }
 
-    function searchOrders() {
-      const q = document.getElementById('trackInput').value.trim().toLowerCase();
-      if (!q) return renderTrackHistory();
-      const res = ordersDB.filter(o =>
-        o.invoice.toLowerCase().includes(q) ||
-        o.whatsapp.toLowerCase().includes(q) ||
-        o.key.toLowerCase().includes(q)
-      );
-      renderTrackHistory(res);
-    }
+        // Ambil daftar akun reseller & statusnya
+        function getResellerAccounts() {
+            const defaultResellers = [
+                { id: 'res-1', name: 'Andra Store', email: 'andra.reseller@gmail.com', role: 'reseller', status: 'active', purchaseLimit: 50, purchasedCount: 12 },
+                { id: 'res-2', name: 'Rizky Mods', email: 'rizky.mod@gmail.com', role: 'reseller', status: 'frozen', purchaseLimit: 20, purchasedCount: 20 },
+                { id: 'res-3', name: 'Dimas Panel', email: 'dimas.panel@gmail.com', role: 'reseller', status: 'banned', purchaseLimit: 10, purchasedCount: 3 }
+            ];
+            const stored = localStorage.getItem('ktl_resellers_db');
+            if (!stored) {
+                localStorage.setItem('ktl_resellers_db', JSON.stringify(defaultResellers));
+                return defaultResellers;
+            }
+            return JSON.parse(stored);
+        }
 
-    function handleLogin(e) {
-      e.preventDefault();
-      if (!document.getElementById('cfLoginCheck').checked) {
-        return alert('Centang verifikasi keamanan Cloudflare terlebih dahulu.');
-      }
-      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-      const pass = document.getElementById('loginPassword').value;
+        function saveResellerAccounts(list) {
+            localStorage.setItem('ktl_resellers_db', JSON.stringify(list));
+        }
 
-      const user = usersDB.find(u => u.email.toLowerCase() === email && u.password === pass);
-      if (!user) {
-        return alert('Email atau kata sandi salah.');
-      }
-      if (user.status === 'banned') {
-        return alert('Akun Anda telah dibanned secara permanen oleh Owner.');
-      }
-      currentUser = user;
-      localStorage.setItem('ktl_session', JSON.stringify(currentUser));
-      syncAuthUI();
-      navigate(user.role === 'owner' ? 'owner' : 'member');
-    }
+        function getCurrentResellerRecord() {
+            const user = getLoggedMember();
+            if (!user) return null;
+            const list = getResellerAccounts();
+            return list.find(r => r.email.toLowerCase() === (user.email || '').toLowerCase()) || null;
+        }
 
-    function handleRegister(e) {
-      e.preventDefault();
-      if (!document.getElementById('cfRegCheck').checked) {
-        return alert('Centang verifikasi Cloudflare terlebih dahulu.');
-      }
-      const name = document.getElementById('regName').value.trim();
-      const wa = document.getElementById('regWa').value.trim();
-      const email = document.getElementById('regEmail').value.trim().toLowerCase();
-      const pass = document.getElementById('regPass').value;
-      const confirm = document.getElementById('regPassConfirm').value;
+        function isCurrentUserOwner() {
+            const user = getLoggedMember();
+            if (!user) return false;
+            return user.role === 'owner' || OWNER_EMAILS.includes((user.email || '').toLowerCase());
+        }
 
-      if (pass !== confirm) return alert('Ulangi kata sandi tidak cocok.');
-      if (usersDB.some(u => u.email.toLowerCase() === email)) return alert('Email sudah terdaftar.');
+        function calculateFinalPackagePrice(pkg) {
+            const user = getLoggedMember();
+            const resellerRec = getCurrentResellerRecord();
+            const isEligibleDiscount = isCurrentUserOwner() || (user && (user.role === 'reseller' || (user.level || '').toUpperCase().includes('RESELLER') || resellerRec));
+            const discounts = getOwnerDiscounts();
+            const discountPct = isEligibleDiscount ? (discounts[pkg.id] || 0) : 0;
+            const finalPrice = Math.round(pkg.basePrice * (1 - discountPct / 100));
+            return { basePrice: pkg.basePrice, discountPct, finalPrice, isEligibleDiscount };
+        }
 
-      const newUser = {
-        email, password: pass, name, wa,
-        role: 'member', status: 'active',
-        purchaseLimit: 999, purchasedCount: 0
-      };
-      usersDB.push(newUser);
-      localStorage.setItem('ktl_users', JSON.stringify(usersDB));
-      currentUser = newUser;
-      localStorage.setItem('ktl_session', JSON.stringify(currentUser));
-      syncAuthUI();
-      navigate('member');
-    }
+        // Render Katalog Tunggal: Langganan KTL Cheatz
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const notice = document.getElementById('resellerStatusNotice');
+            const resellerRec = getCurrentResellerRecord();
+            const user = getLoggedMember();
 
-    function loginWithGoogle() {
-      const googleUser = {
-        email: 'google.member@ktlcheatz.id',
-        password: '',
-        name: 'Member Google',
-        wa: '6281200000000',
-        role: 'member',
-        status: 'active',
-        purchaseLimit: 999,
-        purchasedCount: 0
-      };
-      if (!usersDB.some(u => u.email === googleUser.email)) {
-        usersDB.push(googleUser);
-        localStorage.setItem('ktl_users', JSON.stringify(usersDB));
-      }
-      currentUser = usersDB.find(u => u.email === googleUser.email);
-      localStorage.setItem('ktl_session', JSON.stringify(currentUser));
-      syncAuthUI();
-      navigate('member');
-    }
+            if (resellerRec) {
+                notice.classList.remove('hidden');
+                if (resellerRec.status === 'banned') {
+                    notice.className = 'rounded-xl p-3 border border-red-500/50 bg-red-950/30 text-red-300 text-xs flex items-center justify-between';
+                    notice.innerHTML = `<span><i class="fa-solid fa-ban mr-1.5"></i><b>AKUN BANNED:</b> Akun reseller Anda diblokir oleh Owner dan tidak dapat membeli paket.</span>`;
+                } else if (resellerRec.status === 'frozen') {
+                    notice.className = 'rounded-xl p-3 border border-amber-500/50 bg-amber-950/30 text-amber-300 text-xs flex items-center justify-between';
+                    notice.innerHTML = `<span><i class="fa-solid fa-snowflake mr-1.5"></i><b>AKUN FROZEN:</b> Pembelian sementara dibekukan oleh Owner.</span>`;
+                } else {
+                    const sisa = Math.max(0, resellerRec.purchaseLimit - resellerRec.purchasedCount);
+                    notice.className = 'rounded-xl p-3 border border-rose-500/40 bg-rose-950/20 text-zinc-200 text-xs flex items-center justify-between';
+                    notice.innerHTML = `<span><i class="fa-solid fa-tags text-rose-500 mr-1.5"></i><b>Harga Reseller Aktif</b> — Diskon otomatis diterapkan.</span><span class="font-black text-rose-400">Kuota Beli: ${resellerRec.purchasedCount}/${resellerRec.purchaseLimit} (Sisa ${sisa})</span>`;
+                }
+            } else if (user && (user.level || '').toUpperCase().includes('RESELLER')) {
+                notice.classList.remove('hidden');
+                notice.className = 'rounded-xl p-3 border border-rose-500/40 bg-rose-950/20 text-zinc-200 text-xs';
+                notice.innerHTML = `<i class="fa-solid fa-tags text-rose-500 mr-1.5"></i><b>Harga Khusus Reseller Aktif:</b> Menampilkan harga dasar dan harga setelah diskon Owner.`;
+            } else {
+                notice.classList.add('hidden');
+            }
 
-    function logoutUser() {
-      currentUser = null;
-      localStorage.removeItem('ktl_session');
-      syncAuthUI();
-      navigate('home');
-    }
+            grid.innerHTML = subscriptionPackages.map((pkg, idx) => {
+                const pricing = calculateFinalPackagePrice(pkg);
+                const hasDiscount = pricing.discountPct > 0;
+                const isBlocked = resellerRec && (resellerRec.status === 'banned' || resellerRec.status === 'frozen' || resellerRec.purchasedCount >= resellerRec.purchaseLimit);
 
-    function openMemberArea() {
-      if (!currentUser) return navigate('login');
-      navigate('member');
-    }
+                return `
+                <div style="animation-delay: ${idx * 45}ms;" class="animate-fade-up opacity-0 product-card bg-[#1b1b1f] border border-[#2a2a32] hover:border-rose-500/70 rounded-2xl overflow-hidden flex flex-col justify-between shadow-md group">
+                    <div class="relative py-5 px-4 bg-gradient-to-br from-[#232329] via-[#18181c] to-[#26161b] flex flex-col items-center justify-center overflow-hidden border-b border-[#26262e]">
+                        <span class="absolute top-2 right-2 bg-rose-600/20 border border-rose-500/40 text-rose-400 text-[9px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider">
+                            ${pkg.badge}
+                        </span>
+                        ${hasDiscount ? `<span class="absolute top-2 left-2 bg-rose-600 text-white text-[9px] font-black px-2 py-0.5 rounded-md shadow">-${pricing.discountPct}%</span>` : ''}
+                        <div class="w-12 h-12 rounded-2xl bg-white/95 flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
+                            <svg class="w-7 h-7" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 22H33L28 45L47 22H63L41 48L56 78H40L29 54L24 78H10L18 22Z" fill="#09090b"/>
+                                <path d="M62 22H92L89 35H71L66 65H84L81 78H52C49 78 48 75 49 71L57 29C58 24 60 22 62 22Z" fill="#e11d48"/>
+                                <path d="M12 52L94 42L92 47L10 57L12 52Z" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <span class="mt-2.5 text-[10px] font-black tracking-widest text-zinc-400 uppercase">LANGGANAN KTL CHEATZ</span>
+                    </div>
 
-    function switchMemberTab(tab) {
-      ['beranda', 'paket', 'pengaturan', 'pesanan', 'reset'].forEach(t => {
-        document.getElementById('member-' + t).classList.add('hidden');
-        document.getElementById('mtab-' + t).className = 'pb-3 border-b-2 border-transparent text-zinc-400 hover:text-white whitespace-nowrap';
-      });
-      document.getElementById('member-' + tab).classList.remove('hidden');
-      document.getElementById('mtab-' + tab).className = 'pb-3 border-b-2 border-rose-500 text-rose-500 whitespace-nowrap';
-    }
+                    <div class="p-3.5 flex flex-col flex-grow justify-between space-y-3">
+                        <div>
+                            <h3 class="text-sm font-black text-white leading-snug">Paket ${pkg.label}</h3>
+                            ${hasDiscount ? `
+                                <div class="flex items-center gap-1.5 mt-1">
+                                    <span class="text-[11px] text-zinc-500 line-through">${formatRupiah(pricing.basePrice)}</span>
+                                    <span class="text-[9px] font-black text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-1.5 py-0.5 rounded">Hemat ${formatRupiah(pricing.basePrice - pricing.finalPrice)}</span>
+                                </div>
+                                <p class="text-base font-black text-rose-500 mt-0.5">${formatRupiah(pricing.finalPrice)}</p>
+                            ` : `
+                                <p class="text-[10px] text-zinc-500 mt-0.5">Harga Resmi</p>
+                                <p class="text-base font-black text-rose-500">${formatRupiah(pricing.basePrice)}</p>
+                            `}
+                        </div>
 
-    function renderMemberArea() {
-      if (!currentUser) return;
-      currentUser = usersDB.find(u => u.email === currentUser.email) || currentUser;
-      const myOrders = ordersDB.filter(o => o.userEmail === currentUser.email || o.whatsapp === currentUser.wa);
+                        <button onclick="openPackageCheckout('${pkg.id}')" ${isBlocked ? 'disabled' : ''} class="btn-shine w-full py-2.5 px-3 rounded-xl ${isBlocked ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' : 'bg-rose-600 hover:bg-rose-700 text-white'} font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all duration-200 active:scale-95">
+                            <i class="fa-solid fa-key text-[11px]"></i>
+                            <span>${isBlocked ? 'Akses Dibatasi' : 'Beli Paket'}</span>
+                        </button>
+                    </div>
+                </div>
+            `}).join('');
+        }
 
-      document.getElementById('memberTotalOrders').textContent = myOrders.length;
-      document.getElementById('memberQuotaInfo').textContent =
-        currentUser.role === 'reseller' ? `${currentUser.purchasedCount} / ${currentUser.purchaseLimit} Key` : 'Unlimited';
+        function openPackageCheckout(pkgId) {
+            const pkg = subscriptionPackages.find(p => p.id === pkgId);
+            if (!pkg) return;
 
-      document.getElementById('mInfoName').textContent = currentUser.name;
-      document.getElementById('mInfoRole').textContent = currentUser.role;
-      document.getElementById('mInfoStatus').textContent = currentUser.status.toUpperCase();
-      document.getElementById('mInfoWa').textContent = currentUser.wa;
+            const resellerRec = getCurrentResellerRecord();
+            if (resellerRec) {
+                if (resellerRec.status === 'banned') {
+                    showToastMessage('Akun reseller Anda berstatus BANNED. Tidak dapat membeli paket.');
+                    return;
+                }
+                if (resellerRec.status === 'frozen') {
+                    showToastMessage('Akun reseller Anda sedang FROZEN (dibekukan sementara).');
+                    return;
+                }
+                if (resellerRec.purchasedCount >= resellerRec.purchaseLimit) {
+                    showToastMessage(`Batas pembelian reseller tercapai (${resellerRec.purchaseLimit} paket/key). Hubungi Owner.`);
+                    return;
+                }
+            }
 
-      document.getElementById('setName').value = currentUser.name;
-      document.getElementById('setWa').value = currentUser.wa;
+            selectedPackage = pkg;
+            detailVoucherDiscount = 0;
+            document.getElementById('detailVoucherInput').value = '';
 
-      const listEl = document.getElementById('memberOrderList');
-      listEl.innerHTML = myOrders.length ? myOrders.map(o => `
-        <div class="p-4 rounded-xl bg-[#1b1b1f] border border-zinc-800 space-y-1.5 text-xs">
-          <div class="flex justify-between font-bold">
-            <span class="text-white">${o.packageName}</span>
-            <span class="text-rose-400">${formatRp(o.price)}</span>
-          </div>
-          <div class="text-zinc-500">${o.invoice} • ${o.createdAt}</div>
-          <code class="block p-2 rounded bg-[#121214] text-rose-400 font-mono select-all">${o.key}</code>
-        </div>
-      `).join('') : '<p class="text-xs text-zinc-500">Belum ada riwayat pesanan.</p>';
-    }
+            const user = getLoggedMember();
+            if (user && user.contact) {
+                document.getElementById('detailContactInput').value = user.contact.replace(/^\+?62/, '');
+            }
 
-    function activateResellerDemo() {
-      const idx = usersDB.findIndex(u => u.email === currentUser.email);
-      if (idx !== -1 && usersDB[idx].role !== 'owner') {
-        usersDB[idx].role = 'reseller';
-        usersDB[idx].purchaseLimit = 25;
-        currentUser = usersDB[idx];
-        localStorage.setItem('ktl_users', JSON.stringify(usersDB));
-        localStorage.setItem('ktl_session', JSON.stringify(currentUser));
-        syncAuthUI();
-        renderMemberArea();
-        alert('Akun Anda sekarang berstatus RESELLER! Cek katalog untuk melihat harga diskon.');
-      }
-    }
+            document.getElementById('detailBadgeTop').textContent = pkg.badge;
+            document.getElementById('detailProductName').textContent = 'LANGGANAN KTL CHEATZ';
+            document.getElementById('detailProductCategory').textContent = 'ANDROID & ROOT • INSTANT KEY';
+            document.getElementById('detailPlatform').textContent = 'Android';
+            document.getElementById('detailSold').textContent = '12.480 unit selesai';
 
-    function saveMemberSettings() {
-      const idx = usersDB.findIndex(u => u.email === currentUser.email);
-      if (idx !== -1) {
-        usersDB[idx].name = document.getElementById('setName').value.trim();
-        usersDB[idx].wa = document.getElementById('setWa').value.trim();
-        currentUser = usersDB[idx];
-        localStorage.setItem('ktl_users', JSON.stringify(usersDB));
-        localStorage.setItem('ktl_session', JSON.stringify(currentUser));
-        renderMemberArea();
-        alert('Pengaturan profil disimpan!');
-      }
-    }
+            renderDetailDurationGrid();
+            switchView('detail');
+        }
 
-    function handleResetKey() {
-      const k = document.getElementById('resetKeyInput').value.trim().toUpperCase();
-      if (!k) return alert('Masukkan license key terlebih dahulu.');
-      alert(`Permintaan Reset HWID untuk key ${k} berhasil diproses! Silakan login ulang di perangkat baru Anda.`);
-    }
+        let detailVoucherDiscount = 0;
+        let detailPaymentMethod = 'QRIS';
 
-    function renderOwnerDashboard() {
-      const discContainer = document.getElementById('ownerDiscountList');
-      discContainer.innerHTML = BASE_PACKAGES.map(pkg => {
-        const d = discounts[pkg.id] || 0;
-        const after = Math.round(pkg.basePrice * (1 - d / 100));
-        return `
-          <div class="p-3 rounded-xl bg-[#121214] border border-zinc-800 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-xs font-extrabold text-white">${pkg.name}</div>
-              <div class="text-[11px] text-zinc-400">Dasar: ${formatRp(pkg.basePrice)} → Reseller: <strong class="text-emerald-400">${formatRp(after)}</strong></div>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <input id="discInput-${pkg.id}" type="number" min="0" max="100" value="${d}"
-                class="w-16 px-2.5 py-1.5 rounded-lg bg-[#1b1b1f] border border-zinc-700 text-right text-xs font-bold text-white" />
-              <span class="text-xs font-bold text-zinc-400">%</span>
-            </div>
-          </div>
-        `;
-      }).join('');
+        function renderDetailDurationGrid() {
+            const grid = document.getElementById('detailDurationGrid');
+            grid.innerHTML = subscriptionPackages.map(pkg => {
+                const pricing = calculateFinalPackagePrice(pkg);
+                const isSelected = selectedPackage && selectedPackage.id === pkg.id;
+                return `
+                    <div onclick="selectDetailDuration('${pkg.id}')" class="cursor-pointer rounded-2xl p-3.5 text-center border transition-all duration-200 ${isSelected ? 'bg-rose-600/15 border-rose-500 shadow-lg shadow-rose-950/30 scale-[1.02]' : 'bg-[#141417] border-[#2e2e36] hover:border-zinc-500'}">
+                        <div class="text-xs font-black text-white uppercase leading-tight">KTL CHEATZ ${pkg.label.toUpperCase()}</div>
+                        ${pricing.discountPct > 0 ? `<div class="text-[10px] text-zinc-500 line-through mt-1">${formatRupiah(pricing.basePrice)}</div>` : ''}
+                        <div class="text-sm font-black text-rose-500 mt-1">${formatRupiah(pricing.finalPrice)}</div>
+                        <div class="text-[10px] font-bold text-sky-400 mt-0.5">Unlimited</div>
+                    </div>
+                `;
+            }).join('');
 
-      const resContainer = document.getElementById('ownerResellerList');
-      const resellers = usersDB.filter(u => u.role === 'reseller');
-      resContainer.innerHTML = resellers.map((r, i) => `
-        <div class="p-4 rounded-xl bg-[#121214] border border-zinc-800 space-y-3 text-xs">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="font-extrabold text-white">${r.name} <span class="text-zinc-500 font-normal">(${r.email})</span></div>
-              <div class="text-zinc-400 mt-0.5">Terbeli: <strong>${r.purchasedCount}</strong> / Limit: <strong>${r.purchaseLimit}</strong> Key</div>
-            </div>
-            <span class="px-2.5 py-1 rounded-lg font-extrabold uppercase text-[10px] ${
-              r.status === 'active' ? 'bg-emerald-500/15 text-emerald-400' :
-              r.status === 'frozen' ? 'bg-amber-500/15 text-amber-400' : 'bg-rose-500/15 text-rose-400'
-            }">${r.status}</span>
-          </div>
+            if (selectedPackage) {
+                const pricing = calculateFinalPackagePrice(selectedPackage);
+                const finalAfterVoucher = Math.round(pricing.finalPrice * (1 - detailVoucherDiscount));
+                document.getElementById('detailSummaryLabel').textContent = `Langganan KTL Cheatz — ${selectedPackage.label}`;
+                document.getElementById('detailSummaryPrice').textContent = formatRupiah(finalAfterVoucher);
 
-          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-800">
-            <button onclick="setResellerStatus('${r.email}', 'active')" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-400 font-bold hover:bg-emerald-600/30">Aktif / Unfreeze</button>
-            <button onclick="setResellerStatus('${r.email}', 'frozen')" class="px-3 py-1.5 rounded-lg bg-amber-600/20 text-amber-400 font-bold hover:bg-amber-600/30">Freeze</button>
-            <button onclick="setResellerStatus('${r.email}', 'banned')" class="px-3 py-1.5 rounded-lg bg-rose-600/20 text-rose-400 font-bold hover:bg-rose-600/30">Ban</button>
-            <div class="flex items-center gap-1 ml-auto">
-              <input id="limitInput-${i}" type="number" min="0" value="${r.purchaseLimit}" class="w-16 px-2 py-1 rounded bg-[#1b1b1f] border border-zinc-700 text-white text-center font-bold" />
-              <button onclick="setResellerLimit('${r.email}', 'limitInput-${i}')" class="px-2.5 py-1 rounded bg-zinc-700 hover:bg-zinc-600 text-white font-bold">Set Limit</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-    }
+                const oldEl = document.getElementById('detailSummaryOldPrice');
+                if (pricing.discountPct > 0 || detailVoucherDiscount > 0) {
+                    oldEl.textContent = formatRupiah(pricing.basePrice);
+                    oldEl.classList.remove('hidden');
+                } else {
+                    oldEl.classList.add('hidden');
+                }
+            }
+        }
 
-    function saveOwnerDiscounts() {
-      BASE_PACKAGES.forEach(pkg => {
-        const val = Number(document.getElementById('discInput-' + pkg.id).value);
-        discounts[pkg.id] = Math.min(100, Math.max(0, isNaN(val) ? 0 : val));
-      });
-      localStorage.setItem('ktl_discounts', JSON.stringify(discounts));
-      renderOwnerDashboard();
-      alert('Diskon paket reseller berhasil diperbarui!');
-    }
+        function selectDetailDuration(pkgId) {
+            const pkg = subscriptionPackages.find(p => p.id === pkgId);
+            if (!pkg) return;
+            selectedPackage = pkg;
+            renderDetailDurationGrid();
+        }
 
-    function setResellerStatus(email, status) {
-      const idx = usersDB.findIndex(u => u.email === email);
-      if (idx !== -1) {
-        usersDB[idx].status = status;
-        localStorage.setItem('ktl_users', JSON.stringify(usersDB));
-        renderOwnerDashboard();
-      }
-    }
+        function selectDetailPayment(method) {
+            detailPaymentMethod = method;
+            const qrisBox = document.getElementById('payOptQRIS');
+            const intlBox = document.getElementById('payOptIntl');
+            if (method === 'QRIS') {
+                qrisBox.className = 'cursor-pointer p-3 rounded-xl bg-rose-600/10 border border-rose-500 flex items-center justify-between transition';
+                intlBox.className = 'cursor-pointer rounded-xl bg-[#141417] border border-[#2e2e36] hover:border-zinc-500 p-3 flex items-center justify-between text-xs font-black text-white transition';
+            } else {
+                qrisBox.className = 'cursor-pointer p-3 rounded-xl bg-[#121214] border border-[#2e2e36] flex items-center justify-between transition';
+                intlBox.className = 'cursor-pointer rounded-xl bg-rose-600/10 border border-rose-500 p-3 flex items-center justify-between text-xs font-black text-rose-400 transition';
+            }
+        }
 
-    function setResellerLimit(email, inputId) {
-      const limit = Number(document.getElementById(inputId).value);
-      const idx = usersDB.findIndex(u => u.email === email);
-      if (idx !== -1 && !isNaN(limit) && limit >= 0) {
-        usersDB[idx].purchaseLimit = limit;
-        localStorage.setItem('ktl_users', JSON.stringify(usersDB));
-        renderOwnerDashboard();
-        alert('Batas pembelian reseller diperbarui menjadi ' + limit + ' key.');
-      }
-    }
+        function applyDetailVoucher() {
+            const code = document.getElementById('detailVoucherInput').value.trim().toUpperCase();
+            if (!code) {
+                showToastMessage('Masukkan kode voucher terlebih dahulu!');
+                return;
+            }
+            if (code === 'KTL10' || code === 'HEMAT10') {
+                detailVoucherDiscount = 0.10;
+                renderDetailDurationGrid();
+                showToastMessage('Kode voucher berhasil diterapkan! Tambahan diskon 10%.');
+            } else {
+                detailVoucherDiscount = 0;
+                renderDetailDurationGrid();
+                showToastMessage('Kode voucher tidak valid atau sudah kedaluwarsa.');
+            }
+        }
 
-    syncAuthUI();
-    renderSingleCatalog();
-  </script>
+        function submitDetailOrder() {
+            const rawPhone = document.getElementById('detailContactInput').value.trim();
+            if (!rawPhone) {
+                showToastMessage('Masukkan Nomor WhatsApp / HP Anda terlebih dahulu!');
+                return;
+            }
+            if (!selectedPackage) {
+                showToastMessage('Pilih paket durasi terlebih dahulu pada Langkah 1!');
+                return;
+            }
+
+            const formattedContact = rawPhone.includes('@')
+                ? rawPhone
+                : (rawPhone.startsWith('62') || rawPhone.startsWith('0') ? rawPhone : '62' + rawPhone);
+
+            document.getElementById('buyerContactInput').value = formattedContact;
+            document.getElementById('modalProductTitle').textContent = `LANGGANAN KTL CHEATZ — ${selectedPackage.label.toUpperCase()}`;
+
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            processOrderAndGenerateKey();
+        }
+
+        // ==================== SISTEM LOGIN & AREA MEMBER ====================
+        let authMode = 'login';
+        let isCfVerified = false;
+        let cfTimer = null;
+
+        function getLoggedMember() {
+            return JSON.parse(localStorage.getItem('ktl_member_session') || 'null');
+        }
+
+        function updateAuthUIState() {
+            const user = getLoggedMember();
+            const pill = document.getElementById('memberStatusPill');
+            const guestBox = document.getElementById('drawerAuthGuest');
+            const loggedBox = document.getElementById('drawerAuthLogged');
+
+            if (user) {
+                pill.textContent = user.name;
+                guestBox.classList.add('hidden');
+                loggedBox.classList.remove('hidden');
+            } else {
+                pill.textContent = 'Login';
+                guestBox.classList.remove('hidden');
+                loggedBox.classList.add('hidden');
+            }
+        }
+
+        function handleAreaMemberNav() {
+            const user = getLoggedMember();
+            if (!user) {
+                openAuthModal('login');
+            } else {
+                switchView('member');
+            }
+        }
+
+        function triggerCfVerification() {
+            clearTimeout(cfTimer);
+            isCfVerified = false;
+            const spinner = document.getElementById('cfSpinnerIcon');
+            const check = document.getElementById('cfCheckIcon');
+            const text = document.getElementById('cfStatusText');
+
+            spinner.classList.remove('hidden');
+            check.classList.add('hidden');
+            text.textContent = 'Melakukan verifikasi...';
+            text.className = 'text-xs font-semibold text-zinc-300';
+
+            cfTimer = setTimeout(() => {
+                isCfVerified = true;
+                spinner.classList.add('hidden');
+                check.classList.remove('hidden');
+                text.textContent = 'Berhasil!';
+                text.className = 'text-xs font-bold text-white';
+            }, 1100);
+        }
+
+        function openAuthModal(mode = 'login') {
+            authMode = mode;
+            const title = document.getElementById('authModalTitle');
+            const subtitle = document.getElementById('authModalSubtitle');
+            const nameWrap = document.getElementById('authNameWrapper');
+            const waWrap = document.getElementById('authWaWrapper');
+            const confirmWrap = document.getElementById('authConfirmPassWrapper');
+            const loginExtras = document.getElementById('authLoginExtras');
+            const passInput = document.getElementById('authPasswordInput');
+            const submitLabel = document.getElementById('authSubmitLabel');
+            const googleLabel = document.getElementById('authGoogleLabel');
+            const promptText = document.getElementById('authSwitchPrompt');
+            const switchBtn = document.getElementById('authSwitchBtn');
+            const termsText = document.getElementById('registerTermsText');
+            const communityBadge = document.getElementById('authCommunityBadge');
+
+            if (mode === 'register') {
+                title.textContent = 'Buat akun baru';
+                subtitle.textContent = 'Daftar gratis — gunakan nomor WhatsApp aktif.';
+                nameWrap.classList.remove('hidden');
+                waWrap.classList.remove('hidden');
+                confirmWrap.classList.remove('hidden');
+                loginExtras.classList.add('hidden');
+                passInput.placeholder = 'Kata sandi (min. 8 karakter)';
+                submitLabel.textContent = 'Daftar';
+                googleLabel.textContent = 'Daftar dengan Google';
+                promptText.textContent = 'Sudah punya akun?';
+                switchBtn.textContent = 'Masuk';
+                termsText.classList.remove('hidden');
+                communityBadge.classList.add('hidden');
+            } else {
+                title.textContent = 'Selamat datang kembali';
+                subtitle.textContent = 'Masuk dengan email dan kata sandi Anda.';
+                nameWrap.classList.add('hidden');
+                waWrap.classList.add('hidden');
+                confirmWrap.classList.add('hidden');
+                loginExtras.classList.remove('hidden');
+                passInput.placeholder = 'Kata sandi';
+                submitLabel.textContent = 'Masuk';
+                googleLabel.textContent = 'Masuk dengan Google';
+                promptText.textContent = 'Belum punya akun?';
+                switchBtn.textContent = 'Daftar, gratis!';
+                termsText.classList.add('hidden');
+                communityBadge.classList.remove('hidden');
+            }
+
+            const modal = document.getElementById('authModal');
+            modal.classList.remove('hidden');
+            triggerCfVerification();
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById('authModal');
+            modal.classList.add('hidden');
+        }
+
+        function toggleAuthMode() {
+            openAuthModal(authMode === 'login' ? 'register' : 'login');
+        }
+
+        function handleGoogleAuth() {
+            const demoGoogleUser = {
+                name: 'Gamer KTL',
+                email: 'gamer.ktl@gmail.com',
+                contact: '6281234567890',
+                level: 'Member',
+                joinedAt: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+            };
+            localStorage.setItem('ktl_member_session', JSON.stringify(demoGoogleUser));
+            updateAuthUIState();
+            closeAuthModal();
+            showToastMessage('Berhasil masuk dengan akun Google!');
+            switchView('member');
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            if (!isCfVerified) {
+                showToastMessage('Tunggu verifikasi keamanan selesai terlebih dahulu...');
+                return;
+            }
+
+            const email = document.getElementById('authEmailInput').value.trim();
+            const password = document.getElementById('authPasswordInput').value.trim();
+            const nameInput = document.getElementById('authNameInput').value.trim();
+            const waInput = document.getElementById('authWaInput').value.trim();
+            const confirmPass = document.getElementById('authConfirmPassInput').value.trim();
+
+            if (!email || !password) return;
+
+            const users = JSON.parse(localStorage.getItem('ktl_member_users') || '[]');
+
+            if (authMode === 'register') {
+                if (!nameInput || !waInput) {
+                    showToastMessage('Lengkapi Nama Lengkap dan Nomor WhatsApp Anda.');
+                    return;
+                }
+                if (password.length < 8) {
+                    showToastMessage('Kata sandi minimal 8 karakter.');
+                    return;
+                }
+                if (password !== confirmPass) {
+                    showToastMessage('Konfirmasi kata sandi tidak cocok!');
+                    return;
+                }
+                if (users.some(u => (u.email || '').toLowerCase() === email.toLowerCase())) {
+                    showToastMessage('Email sudah terdaftar, silakan masuk.');
+                    return;
+                }
+
+                const newUser = {
+                    name: nameInput,
+                    email: email,
+                    contact: waInput,
+                    password: password,
+                    level: 'Member',
+                    joinedAt: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+                };
+                users.push(newUser);
+                localStorage.setItem('ktl_member_users', JSON.stringify(users));
+                localStorage.setItem('ktl_member_session', JSON.stringify(newUser));
+                showToastMessage('Pendaftaran berhasil! Selamat datang di Area Member.');
+            } else {
+                let existing = users.find(u => (u.email || u.contact || '').toLowerCase() === email.toLowerCase() && u.password === password);
+                const isOwnerLogin = OWNER_EMAILS.includes(email.toLowerCase());
+                const resellerMatch = getResellerAccounts().find(r => r.email.toLowerCase() === email.toLowerCase());
+
+                if (!existing) {
+                    existing = {
+                        name: isOwnerLogin ? 'Owner KTL Cheatz' : (resellerMatch ? resellerMatch.name : email.split('@')[0]),
+                        email: email,
+                        contact: email,
+                        password: password,
+                        role: isOwnerLogin ? 'owner' : (resellerMatch ? 'reseller' : 'member'),
+                        level: isOwnerLogin ? 'Owner' : (resellerMatch ? 'Reseller' : 'Member'),
+                        joinedAt: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+                    };
+                    users.push(existing);
+                    localStorage.setItem('ktl_member_users', JSON.stringify(users));
+                } else if (isOwnerLogin) {
+                    existing.role = 'owner';
+                    existing.level = 'Owner';
+                }
+                localStorage.setItem('ktl_member_session', JSON.stringify(existing));
+                showToastMessage(`Selamat datang kembali, ${existing.name}!`);
+            }
+
+            updateAuthUIState();
+            closeAuthModal();
+            renderProducts();
+            if (isCurrentUserOwner()) {
+                switchView('owner');
+            } else {
+                switchView('member');
+            }
+        }
+
+        function logoutMember() {
+            localStorage.removeItem('ktl_member_session');
+            updateAuthUIState();
+            renderProducts();
+            showToastMessage('Anda telah keluar dari akun.');
+            switchView('home');
+        }
+
+        // ==================== OWNER DASHBOARD LOGIC ====================
+        function renderOwnerDashboard() {
+            if (!isCurrentUserOwner()) return;
+            const discounts = getOwnerDiscounts();
+            const discountContainer = document.getElementById('ownerDiscountList');
+
+            discountContainer.innerHTML = subscriptionPackages.map(pkg => {
+                const pct = discounts[pkg.id] || 0;
+                const finalPrice = Math.round(pkg.basePrice * (1 - pct / 100));
+                return `
+                    <div class="p-3.5 rounded-xl bg-[#141417] border border-[#2a2a32] space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-black text-white">Paket ${pkg.label}</span>
+                                <p class="text-[11px] text-zinc-400">Harga Dasar: <b class="text-zinc-200">${formatRupiah(pkg.basePrice)}</b></p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[10px] text-zinc-500 block">Harga Reseller</span>
+                                <span id="previewPrice_${pkg.id}" class="text-sm font-black text-rose-500">${formatRupiah(finalPrice)}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-[11px] font-bold text-zinc-400 shrink-0">Diskon (%):</label>
+                            <input type="number" min="0" max="95" value="${pct}" data-pkg-discount="${pkg.id}" oninput="previewDiscountCalc('${pkg.id}', ${pkg.basePrice}, this.value)" class="w-full bg-[#1b1b1f] border border-[#32323c] focus:border-rose-500 rounded-lg px-3 py-1.5 text-xs font-black text-white focus:outline-none">
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            renderOwnerResellers();
+        }
+
+        function previewDiscountCalc(pkgId, basePrice, val) {
+            const pct = Math.min(95, Math.max(0, Number(val || 0)));
+            const finalPrice = Math.round(basePrice * (1 - pct / 100));
+            const el = document.getElementById(`previewPrice_${pkgId}`);
+            if (el) el.textContent = formatRupiah(finalPrice);
+        }
+
+        async function saveOwnerDiscounts() {
+            if (!isCurrentUserOwner()) return;
+            const inputs = document.querySelectorAll('[data-pkg-discount]');
+            const updated = {};
+            inputs.forEach(inp => {
+                updated[inp.dataset.pkgDiscount] = Math.min(95, Math.max(0, Number(inp.value || 0)));
+            });
+            localStorage.setItem('ktl_owner_discounts', JSON.stringify(updated));
+
+            try {
+                await fetch('/api/license?action=owner-discounts', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ role: 'owner', discounts: updated })
+                });
+            } catch (_) {}
+
+            renderProducts();
+            showToastMessage('Persentase diskon Owner berhasil disimpan & diterapkan ke katalog!');
+        }
+
+        function renderOwnerResellers() {
+            const resellers = getResellerAccounts();
+            const container = document.getElementById('ownerResellerList');
+
+            container.innerHTML = resellers.map(res => {
+                let statusBadge = `<span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-[10px] font-black uppercase">AKTIF</span>`;
+                if (res.status === 'frozen') {
+                    statusBadge = `<span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-400 text-[10px] font-black uppercase">FROZEN</span>`;
+                } else if (res.status === 'banned') {
+                    statusBadge = `<span class="px-2 py-0.5 rounded bg-red-500/15 border border-red-500/40 text-red-400 text-[10px] font-black uppercase">BANNED</span>`;
+                }
+
+                return `
+                    <div class="p-4 rounded-xl bg-[#141417] border border-[#2a2a32] space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-black text-white">${res.name}</span>
+                                    ${statusBadge}
+                                </div>
+                                <p class="text-xs text-zinc-400 mt-0.5">${res.email}</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[10px] uppercase font-bold text-zinc-500 block">Terbeli / Batas Limit</span>
+                                <span class="text-xs font-black text-rose-400">${res.purchasedCount} / ${res.purchaseLimit} Paket</span>
+                            </div>
+                        </div>
+
+                        <!-- Kontrol Batas Pembelian -->
+                        <div class="flex items-center gap-2 pt-1 border-t border-[#22222a]">
+                            <label class="text-[11px] font-bold text-zinc-400 shrink-0">Batas Pembelian:</label>
+                            <input type="number" min="0" id="limitInput_${res.id}" value="${res.purchaseLimit}" class="w-24 bg-[#1b1b1f] border border-[#32323c] rounded-lg px-2.5 py-1.5 text-xs font-bold text-white focus:border-rose-500 focus:outline-none">
+                            <button type="button" onclick="updateResellerLimit('${res.id}')" class="px-3 py-1.5 rounded-lg bg-[#25252d] hover:bg-rose-600 text-white text-[11px] font-bold transition">
+                                Simpan Limit
+                            </button>
+                        </div>
+
+                        <!-- Aksi Ban / Freeze / Unfreeze -->
+                        <div class="grid grid-cols-3 gap-2 pt-1">
+                            <button type="button" onclick="setResellerStatus('${res.id}', 'active')" class="py-2 rounded-lg ${res.status === 'active' ? 'bg-emerald-600 text-white' : 'bg-[#1e1e24] hover:bg-emerald-600/20 text-emerald-400 border border-emerald-500/30'} text-[11px] font-black uppercase transition">
+                                <i class="fa-solid fa-circle-check mr-1"></i> Unfreeze / Aktif
+                            </button>
+                            <button type="button" onclick="setResellerStatus('${res.id}', 'frozen')" class="py-2 rounded-lg ${res.status === 'frozen' ? 'bg-amber-600 text-white' : 'bg-[#1e1e24] hover:bg-amber-600/20 text-amber-400 border border-amber-500/30'} text-[11px] font-black uppercase transition">
+                                <i class="fa-solid fa-snowflake mr-1"></i> Freeze
+                            </button>
+                            <button type="button" onclick="setResellerStatus('${res.id}', 'banned')" class="py-2 rounded-lg ${res.status === 'banned' ? 'bg-red-600 text-white' : 'bg-[#1e1e24] hover:bg-red-600/20 text-red-400 border border-red-500/30'} text-[11px] font-black uppercase transition">
+                                <i class="fa-solid fa-ban mr-1"></i> Ban
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function setResellerStatus(resId, newStatus) {
+            if (!isCurrentUserOwner()) return;
+            const list = getResellerAccounts();
+            const target = list.find(r => r.id === resId);
+            if (!target) return;
+            target.status = newStatus;
+            saveResellerAccounts(list);
+
+            try {
+                await fetch('/api/license?action=owner-reseller-update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ role: 'owner', resellerId: resId, email: target.email, status: newStatus, purchaseLimit: target.purchaseLimit })
+                });
+            } catch (_) {}
+
+            renderOwnerResellers();
+            renderProducts();
+            showToastMessage(`Status reseller ${target.name} diubah menjadi ${newStatus.toUpperCase()}.`);
+        }
+
+        async function updateResellerLimit(resId) {
+            if (!isCurrentUserOwner()) return;
+            const inp = document.getElementById(`limitInput_${resId}`);
+            const newLimit = Math.max(0, Number(inp?.value || 0));
+            const list = getResellerAccounts();
+            const target = list.find(r => r.id === resId);
+            if (!target) return;
+            target.purchaseLimit = newLimit;
+            saveResellerAccounts(list);
+
+            try {
+                await fetch('/api/license?action=owner-reseller-update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ role: 'owner', resellerId: resId, email: target.email, status: target.status, purchaseLimit: newLimit })
+                });
+            } catch (_) {}
+
+            renderOwnerResellers();
+            renderProducts();
+            showToastMessage(`Batas pembelian ${target.name} diatur ke ${newLimit} paket.`);
+        }
+
+        function openAddResellerPrompt() {
+            const m = document.getElementById('addResellerModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeAddResellerModal() {
+            const m = document.getElementById('addResellerModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function submitNewReseller(e) {
+            e.preventDefault();
+            const name = document.getElementById('newResellerName').value.trim();
+            const email = document.getElementById('newResellerEmail').value.trim().toLowerCase();
+            const limit = Math.max(1, Number(document.getElementById('newResellerLimit').value || 10));
+
+            const list = getResellerAccounts();
+            list.unshift({
+                id: 'res-' + Date.now(),
+                name,
+                email,
+                role: 'reseller',
+                status: 'active',
+                purchaseLimit: limit,
+                purchasedCount: 0
+            });
+            saveResellerAccounts(list);
+            closeAddResellerModal();
+            renderOwnerResellers();
+            showToastMessage(`Reseller ${name} berhasil ditambahkan!`);
+        }
+
+        // ==================== DASHBOARD AREA MEMBER & RESET KEY ====================
+        let selectedResetProduct = null;
+
+        function switchMemberTab(tabName) {
+            document.querySelectorAll('.member-tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.member-tab-btn').forEach(btn => {
+                if (btn.dataset.mtab === tabName) {
+                    btn.className = 'member-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap text-rose-400 bg-rose-600/15 border-b-2 border-rose-500 transition';
+                } else {
+                    btn.className = 'member-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-zinc-400 hover:text-white transition';
+                }
+            });
+            const target = document.getElementById(`mtab-${tabName}`);
+            if (target) target.classList.remove('hidden');
+            refreshMemberDashboard();
+        }
+
+        function refreshMemberDashboard() {
+            const user = getLoggedMember();
+            if (!user) return;
+
+            const allOrders = JSON.parse(localStorage.getItem('ktl_orders') || '[]');
+            document.getElementById('memberTotalOrdersCount').textContent = allOrders.length;
+            document.getElementById('memberInfoName').textContent = user.name;
+            document.getElementById('memberInfoLevel').textContent = user.level || 'Member';
+            document.getElementById('paketCurrentLevel').textContent = user.level || 'Member';
+            document.getElementById('memberInfoContact').textContent = user.contact;
+            document.getElementById('memberInfoJoined').textContent = user.joinedAt;
+
+            document.getElementById('settingNameInput').value = user.name;
+            document.getElementById('settingContactInput').value = user.contact;
+
+            // Render Pembelian Terbaru (maks 3)
+            const recentBox = document.getElementById('memberRecentOrdersList');
+            if (allOrders.length === 0) {
+                recentBox.innerHTML = `<p class="text-xs text-zinc-500">Belum ada riwayat pembelian. Silakan order produk di katalog.</p>`;
+            } else {
+                recentBox.innerHTML = allOrders.slice(0, 3).map(o => `
+                    <div class="p-3 rounded-xl bg-[#141417] border border-[#292932] flex items-center justify-between">
+                        <div>
+                            <span class="px-2 py-0.5 rounded bg-rose-600/20 text-rose-400 text-[9px] font-black uppercase">SELESAI</span>
+                            <div class="text-xs font-black text-white mt-1">${o.product}</div>
+                            <div class="text-[10px] text-zinc-500">${o.createdAt} • ${formatRupiah(o.price)}</div>
+                        </div>
+                        <button onclick="copyTextValue('${o.licenseKey}')" class="text-xs font-extrabold text-rose-400 hover:underline flex items-center gap-1">
+                            Salin Key <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            // Render Semua Pesanan Saya
+            const allBox = document.getElementById('memberAllOrdersList');
+            if (allOrders.length === 0) {
+                allBox.innerHTML = `<div class="p-5 rounded-2xl bg-[#1b1b1f] border border-[#2e2e36] text-center text-xs text-zinc-500">Belum ada riwayat pesanan.</div>`;
+            } else {
+                allBox.innerHTML = allOrders.map(o => `
+                    <div class="bg-[#1b1b1f] border border-[#2e2e36] rounded-2xl p-4 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-black text-white">${o.product}</span>
+                            <span class="px-2 py-0.5 rounded bg-rose-600/20 text-rose-400 text-[10px] font-black">SELESAI</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-zinc-400">${o.invoice}</div>
+                        <div class="text-xs text-zinc-400">${o.product} ${o.days} DAY • <b class="text-white">${formatRupiah(o.price)}</b></div>
+                        <div class="flex items-center gap-2 pt-1">
+                            <input type="text" readonly value="${o.licenseKey}" class="flex-1 bg-[#121214] border border-[#2a2a32] rounded-lg px-3 py-1.5 font-mono text-xs font-bold text-rose-400">
+                            <button onclick="copyTextValue('${o.licenseKey}')" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Salin</button>
+                        </div>
+                        <div class="text-[10px] text-zinc-500 pt-1">${o.createdAt}</div>
+                    </div>
+                `).join('');
+            }
+
+            // Render Tombol Pilihan Produk untuk Reset Key
+            const resetGrid = document.getElementById('resetProductButtons');
+            resetGrid.innerHTML = subscriptionPackages.map(p => {
+                const label = `Langganan ${p.label}`;
+                const active = selectedResetProduct === label;
+                return `
+                    <button type="button" onclick="selectResetProd('${label}')" class="py-3 px-2.5 rounded-xl border ${active ? 'border-rose-500 bg-rose-600/20 text-rose-400' : 'border-[#2e2e36] bg-[#141417] text-zinc-200 hover:border-zinc-500'} text-[11px] font-black uppercase tracking-wide text-center transition active:scale-95">
+                        ${label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectResetProd(prodName) {
+            selectedResetProduct = prodName;
+            refreshMemberDashboard();
+        }
+
+        function executeResetKey() {
+            if (!selectedResetProduct) {
+                showToastMessage('Pilih produk terlebih dahulu pada langkah 1!');
+                return;
+            }
+            const keyVal = document.getElementById('resetKeyInput').value.trim().toUpperCase();
+            if (!keyVal) {
+                showToastMessage('Masukkan License Key yang ingin direset!');
+                return;
+            }
+
+            const todayKey = `ktl_reset_${selectedResetProduct}_${new Date().toDateString()}`;
+            if (localStorage.getItem(todayKey)) {
+                showToastMessage(`Kuota reset untuk ${selectedResetProduct} hari ini sudah terpakai (1x/hari).`);
+                return;
+            }
+
+            localStorage.setItem(todayKey, '1');
+            document.getElementById('resetKeyInput').value = '';
+            showToastMessage(`Berhasil! HWID untuk key ${keyVal} (${selectedResetProduct}) telah direset.`);
+        }
+
+        function saveMemberSettings(e) {
+            e.preventDefault();
+            const user = getLoggedMember();
+            if (!user) return;
+
+            user.name = document.getElementById('settingNameInput').value.trim();
+            user.contact = document.getElementById('settingContactInput').value.trim();
+            const newPass = document.getElementById('settingPasswordInput').value.trim();
+            if (newPass) user.password = newPass;
+
+            localStorage.setItem('ktl_member_session', JSON.stringify(user));
+            updateAuthUIState();
+            refreshMemberDashboard();
+            showToastMessage('Pengaturan akun berhasil diperbarui!');
+        }
+
+        function selectResellerTier(tierName, price) {
+            const user = getLoggedMember();
+            if (!user) return;
+            user.level = tierName;
+            localStorage.setItem('ktl_member_session', JSON.stringify(user));
+            refreshMemberDashboard();
+            showToastMessage(`Paket ${tierName} (${formatRupiah(price)}) berhasil dipilih!`);
+        }
+
+        window.onload = function () {
+            renderProducts();
+            updateSavedOrderBadge();
+            updateAuthUIState();
+            setTimeout(cycleLiveToast, 3500);
+            setInterval(cycleLiveToast, 11000);
+        };
+    </script>
 </body>
 </html>
